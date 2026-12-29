@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI and cryptography, 2026: papers, statement and evidence</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html">By technology</a><a href="symmetric.html">Symmetric</a><a href="asymmetric.html">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html" class="on">AI results</a><a href="regulators.html">Authorities</a><a href="sources.html">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html">← Back to the story</a></p>
+  <p class="kicker">Details · AI results 2026</p>
+  <h1>AI and cryptography: what is known</h1>
+  <p class="lede">The lattice papers, the joint statement, the elliptic-curve reports and the rest, sorted by how well each claim is supported.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>Summary</h2>
+<p><strong>Two stories, one confirmed and published, one confirmed to exist but undisclosed.</strong> (1) On 30 November Anthropic published four lattice papers with a theoretical quantum attack on the maths under ML-KEM and ML-DSA; it is “galactic” and not practical. (2) On 5 December Anthropic and OpenAI said they had separately found weaknesses in “some of the cryptography that protects the internet”, unrelated to (1). They named no algorithm. Press reports point to elliptic curves; nothing is confirmed. (3) On 15–16 December a Tsinghua researcher published a classical algorithm for <em>all</em> elliptic curves, largely generated with OpenAI Codex and partly machine-checked. It is theory only, and there is no sign it is the undisclosed finding.</p>
+<p><strong>Transparency:</strong> this page was drafted with Claude, a model from Anthropic, which is party to several events below. Anthropic and OpenAI statements are labelled as self-reports.</p></div>
+<div class="toc"><a href="#timeline">Timeline</a><a href="#sorted">Confirmed vs reported</a><a href="#lattice">Lattice papers</a><a href="#joint">Joint statement</a><a href="#ecc">Elliptic-curve evidence</a><a href="#rsa">RSA evidence</a><a href="#bn254">BN254</a><a href="#nsa">NSA and research limits</a><a href="#july">July results</a><a href="#hype">Debunked claims</a><a href="#gaps">Gaps</a></div>
+
+<h2 id="timeline">What happened, in order</h2>
+<ol class="events">
+<li><time>28 JULY</time><p><b>AI finds cuts in AES and a post-quantum candidate.</b> Anthropic reports a key-recovery attack on HAWK (a signature candidate, reportedly since withdrawn) and a faster attack on 7 of AES-128's 10 rounds. Full AES is untouched.</p><span class="tag confirmed">Confirmed · vendor self-report</span></li>
+<li><time>3 &amp; 19 SEPTEMBER</time><p><b>RSA factoring records with AI-written code.</b> RSA-260 (862 bits) and RSA-896. Standard algorithm on GPU fleets, no new maths.</p><span class="tag confirmed">Confirmed</span></li>
+<li><time>OCTOBER – NOVEMBER</time><p><b>The undisclosed weakness is found:</b> Anthropic first, OpenAI replicates it (New York Times, unnamed sources).</p><span class="tag reported">Reported</span></li>
+<li><time>30 NOVEMBER</time><p><b>Anthropic publishes four lattice papers</b> with machine-checked proofs.</p><span class="tag confirmed">Confirmed</span></li>
+<li><time>2 DECEMBER</time><p><b>US government statement</b> (ONCD, NSA, CISA): “do not present an immediate and widespread threat”; industry and government should “expeditiously upgrade”. A separate NSA advisory urges national-security systems to accelerate.</p><span class="tag confirmed">Statement: primary</span> <span class="tag reported">NSA advisory: secondary</span></li>
+<li><time>3 DECEMBER</time><p><b>NIST</b> remains confident in its post-quantum standards and plans a more aggressive deprecation timeline. <b>Mozilla</b> understands there was a substantial <em>classical</em> advance against at least one widely used public-key system. <b>Chrome</b> will distrust P-256 certificate-authority keys from 15 March 2027.</p><span class="tag confirmed">NIST, Mozilla: primary</span> <span class="tag reported">Chrome: secondary</span></li>
+<li><time>5 DECEMBER</time><p><b>Joint statement by Anthropic and OpenAI.</b> Weaknesses found and reported to the US government; details withheld; both move their own migration to H1 2027.</p><span class="tag confirmed">Confirmed</span></li>
+<li><time>6 DECEMBER</time><p><b>Ethereum Foundation: treat the BN254 curve as insecure,</b> including against classical attackers. No link to AI stated. The same day Vitalik Buterin writes that BLS12-381, the curve behind Ethereum's validator signatures, is “no longer comfortably safe”, citing rumours, not a published attack.</p><span class="tag confirmed">BN254: confirmed · no details</span> <span class="tag reported">Buterin: secondary</span></li>
+<li><time>7 – 8 DECEMBER</time><p><b>New York Times: elliptic curves,</b> possibly a “weaker version”; not quantum. Financial Times: RSA-2048 not broken. Reuters: NSA weighing limits on AI crypto research.</p><span class="tag reported">Reported · unnamed sources</span></li>
+<li><time>15 – 16 DECEMBER</time><p><b>A public classical algorithm for elliptic curves.</b> Kaiyi Zhang (Tsinghua) posts preprints, largely written with OpenAI Codex, claiming a subexponential algorithm for any elliptic curve. A Lean proof checks that some such algorithm exists. Experts call it impractical: first estimates say it beats known attacks only on curves of 20,000 bits or more.</p><span class="tag reported">Preprint · not yet reviewed</span></li>
+<li><time>14 DECEMBER</time><p><b>Ethereum raises its security target.</b> Buterin proposes 160-bit security as Ethereum's long-term level, up from 128, starting with its planned hash-based signatures.</p><span class="tag confirmed">Primary</span></li>
+<li><time>16 DECEMBER</time><p><b>Ethereum Foundation: a stronger, unpublished attack on elliptic curves.</b> In a webinar, Justin Drake says seven experts working with the Foundation found a classical attack “much more devastating” than the preprint of the same week. No curve, cost or paper named; publication after review. Institutions holding more than about $1 billion behind exposed public keys should move funds relatively soon.</p><span class="tag reported">Reported · claim without details</span></li>
+<li><time>22 – 28 DECEMBER</time><p><b>Ethereum prepares for weaker curves.</b> Core developers confirm a pause of attester slashing from 7 January 2027, so that a recovered aggregate BLS key cannot slash up to 131,072 validators at once. On 28 December Buterin says his team has not yet built a feasible attack on Ethereum's curves but expects elliptic curves to be weakened significantly, pairing-friendly ones most. The Foundation's post-quantum updates page lists no paper on the attack announced on 16 December.</p><span class="tag confirmed">Primary</span></li>
+</ol>
+<div class="know">
+<div><span class="tag confirmed">Known</span><ul><li>Two labs separately found weaknesses in widely used cryptography.</li><li>They lie in the maths, not in software bugs.</li><li>Both reported them to the US government.</li><li>The labs say NIST's post-quantum standards are not affected.</li><li>Labs and agencies: no immediate public threat.</li></ul></div>
+<div><span class="tag reported">Reported</span><ul><li>Elliptic curves, possibly only weaker variants.</li><li>Anthropic in October, OpenAI in November.</li><li>Not quantum, not purely theoretical.</li><li>NSA asked labs to limit this research.</li></ul></div>
+<div><span class="tag unknown">Unknown</span><ul><li>Which curve or algorithm.</li><li>How expensive the attack is.</li><li>Whether RSA is affected.</li><li>Whether anyone beyond a state could use it.</li></ul></div>
+</div>
+
+<h2 id="sorted">Sorted by evidence</h2>
+<table>
+<thead><tr><th>Claim</th><th>Status</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Anthropic published four lattice papers and a Lean 4 formalisation on 30 Nov 2026; a Claude model found the results</td><td><span class="tag confirmed">Confirmed</span></td><td>Anthropic's GitHub README; CIRG</td></tr>
+<tr><td>The lead result is a quasi-polynomial quantum algorithm for Module-LWE-type problems; asymptotic and impractical for ML-KEM/ML-DSA</td><td><span class="tag confirmed">Confirmed</span></td><td>README; independent CIRG assessment</td></tr>
+<tr><td>Researchers at both companies separately found weaknesses in “some” internet cryptography; reported to the US government; unrelated to the lattice papers; migration moved to H1 2027</td><td><span class="tag confirmed">Confirmed</span> (self-report)</td><td>Joint statement, 5 Dec (on openai.com)</td></tr>
+<tr><td>The statement names no algorithm, curve or timeline</td><td><span class="tag confirmed">Confirmed</span></td><td>Text of the statement</td></tr>
+<tr><td>The weakness involves elliptic curves, possibly a weaker version</td><td><span class="tag reported">Reported</span></td><td>New York Times, unnamed sources</td></tr>
+<tr><td>Anthropic found it in October, OpenAI largely replicated it in November</td><td><span class="tag reported">Reported</span></td><td>New York Times</td></tr>
+<tr><td>It is neither theoretical nor dependent on quantum computers</td><td><span class="tag reported">Reported</span> (“some sources”)</td><td>New York Times</td></tr>
+<tr><td>RSA-2048 was not broken</td><td><span class="tag reported">Reported</span></td><td>Financial Times, relayed by Decrypt</td></tr>
+<tr><td>The NSA asked or is weighing asking AI labs to limit this research</td><td><span class="tag reported">Reported</span></td><td>Reuters and NYT, anonymous sources; not confirmed by NSA or labs</td></tr>
+<tr><td>A preprint (15–16 Dec) gives a classical subexponential algorithm for discrete logarithms on every elliptic curve; Lean checks that an algorithm of this kind exists</td><td><span class="tag reported">Claimed</span> (preprint, no human review yet)</td><td>Author's GitHub repository and Hexagon preprint; the authors say no part has been checked and understood by a human</td></tr>
+<tr><td>That algorithm threatens 256-bit keys such as Bitcoin's</td><td><span class="tag unknown">No</span> (on first estimates)</td><td>Tim Ruffing via The Block: faster than known attacks only above about 20,000 bits; the author agrees there is no practical threat</td></tr>
+<tr><td>It is the undisclosed finding of Anthropic and OpenAI</td><td><span class="tag unknown">Speculation</span></td><td>No source links them; Matt Corallo sees no reason to think so</td></tr>
+<tr><td>The broken curves are P-256, X25519 and Ed25519</td><td><span class="tag unknown">Speculation</span></td><td>Inference from the NSA advisory's algorithm list</td></tr>
+<tr><td>A seven-person Ethereum Foundation team found an unpublished classical attack on elliptic curves, “much more devastating” than the 16 Dec preprint (16 Dec)</td><td><span class="tag reported">Reported</span> (one speaker, no details)</td><td>Justin Drake in the Ethereum Institutional webinar (recording exists, not transcribed here); wording via Bitcoin.com and others</td></tr>
+<tr><td>That attack breaks secp256k1, the curve behind Bitcoin and Ethereum keys</td><td><span class="tag unknown">Speculation</span></td><td>Drake named no curve; some crypto outlets assume it</td></tr>
+<tr><td>BLS12-381 (Ethereum validators) is “no longer comfortably safe”</td><td><span class="tag reported">Reported</span> (opinion)</td><td>Vitalik Buterin on X, 6 Dec, via The Block; based on “whisper networks”, not a published attack</td></tr>
+<tr><td>The BN254 warning is connected to the AI findings</td><td><span class="tag unknown">Speculation</span></td><td>No source links them</td></tr>
+<tr><td>RSA is affected</td><td><span class="tag unknown">Speculation, weak</span></td><td>A since-softened social-media post by a CEO</td></tr>
+</tbody></table>
+
+<h2 id="lattice">The lattice papers (30 November)</h2>
+<p><strong>Release channel:</strong> a GitHub folder (<code>anthropics/formal-math/lattices</code>) and a post on X. No Anthropic blog post, arXiv or ePrint entry was found; the README lists no authors. The research agent read the README and independent assessments but <strong>not the four PDFs</strong>, so the descriptions below follow the README, the independent CIRG statement and Scott Aaronson's post.</p>
+<table>
+<thead><tr><th>#</th><th>Title (from the README)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Galactic quasi-polynomial quantum algorithms for integral and module lattices</td></tr>
+<tr><td>2</td><td>Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP</td></tr>
+<tr><td>3</td><td>A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates</td></tr>
+<tr><td>4</td><td>Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus</td></tr>
+</tbody></table>
+<h3>What paper 1 claims</h3>
+<p>For rank-k module lattices over power-of-two cyclotomic rings of degree n, a quantum algorithm runs in about n<sup>poly(k)</sup>·log n time. For fixed k that is n<sup>O(log n)</sup>, <strong>quasi-polynomial</strong>: faster than exponential, slower than polynomial. The formal statement in the README solves search Module-LWE on all but a tiny fraction of instances in time 2<sup>c·k<sup>8</sup>·(log n)<sup>2</sup></sup>.</p>
+<h3>Why it is called “galactic” and does not threaten ML-KEM today</h3>
+<ul>
+<li>The cost grows steeply with the <strong>rank</strong> k (k<sup>8</sup> in the exponent of the formal statement).</li>
+<li>ML-KEM and ML-DSA fix the ring degree at n = 256 and raise security by raising k. The speed-up is asymptotic in n, so it does not directly apply at those sizes.</li>
+<li>The algorithm needs a large fault-tolerant quantum computer.</li>
+<li>CIRG says the cost for the smallest parameter sets (ML-KEM-512, ML-DSA-44) is far above about 2<sup>1000</sup> quantum operations. (The page text lost the superscript; verify against the original.)</li>
+<li>Scott Aaronson relays a remark that ML-KEM-512 has rank 2, so it is impractical mainly because of galactic constants, and says that is still uncomfortable: a <em>structural</em> weakness has been shown, even if it is far from usable.</li>
+<li>Anthropic reports <strong>no improvement of classical attacks</strong> on mainstream lattice systems and none for unstructured lattices; CIRG reads papers 2–4 as strengthening the theoretical basis for unstructured lattices (the family FrodoKEM belongs to).</li>
+</ul>
+<h3>The maths, two levels</h3>
+<span class="level">Simple</span>
+<p>The post-quantum lock hides a secret in a blurred point on a high-dimensional grid. The standardised grids have extra symmetry that makes keys small. The new quantum algorithm exploits that symmetry and, for large enough settings, needs far fewer steps than we thought possible: between polynomial and exponential. The news is that <em>the structure is a weaker foundation than assumed</em>, not that the lock has been picked.</p>
+<span class="level">One level deeper</span>
+<div class="math-block">LWE:        recover s from  b = A·s + e  (mod q)         e small noise
+Module-LWE: entries of A, s, e are elements of R_q = Z_q[x]/(x^n + 1),  n = 256, rank k
+Paper 1:    quantum program solving search Module-LWE in time  2^(c · k^8 · (log2 n)^2)
+            for fixed k and large power-of-two n  →  n^O(log n): quasi-polynomial</div>
+<p>The idea behind paper 1, as far as this research could determine without reading the PDF, is to use the ring structure to turn a hard module-lattice problem repeatedly into a smaller one. Treat that sentence as unverified. Papers 2–3 are reductions between lattice problems (SVP ↔ SIS/SIVP ↔ LWE); paper 4 builds classical public-key encryption from approximate GapSVP.</p>
+<h3>The Lean 4 formalisation</h3>
+<p>The repository contains 132 main theorem statements and 190 intermediate ones, checked by Lean's “Comparator” and an independent kernel, using only three standard axioms. It models a quantum word RAM in about 1,000 lines. <strong>What it does and does not prove:</strong> a computer has checked that the proofs follow from the stated definitions. Whether the definitions capture the real-world attack is left to human readers, and the README lists departures. The README says the results were found by an internal research Claude model and the formalisation was written by AI models.</p>
+<h3>Reactions</h3>
+<ul>
+<li><strong>CIRG</strong> (Cryptography Interest Research Group, independent assessment, 30 Nov): far from breaking NIST standards; expects the attack to be improved; recommends continuing PQC migration, the highest available security level, hybrid schemes, crypto-agility and additional diverse standards. Anthropic shared the results with CIRG members on 16 Nov.</li>
+<li><strong>Scott Aaronson</strong> (30 Nov): a major cryptanalysis development, not an imminent danger.</li>
+<li><strong>NIST</strong> (statement relayed by CyberScoop; NIST's own page for the 3 Dec statement is cited on the authorities page): “remains confident” in its post-quantum standards.</li>
+<li><strong>Chris Peikert</strong> reportedly called it quasi-polynomial in theory but “ultra-galactic” in practice (unverified; from a search summary).</li>
+</ul>
+
+<h2 id="joint">The joint statement (5 December), line by line</h2>
+<p>Published as one statement by both companies; no individual signatories (openai.com read directly; a copy on anthropic.com is cited by another research pass). Paraphrase, with exact phrases in quotes:</p>
+<ol>
+<li>Researchers at each company, testing unreleased models, <strong>separately</strong> found weaknesses in “some of the cryptography that protects the internet”. The weaknesses are in the underlying mathematics and “have always existed”. They do not affect NIST's post-quantum standards and are not an immediate threat to the public.</li>
+<li>“We promptly reported these weaknesses to the US government.”</li>
+<li>They support faster PQC adoption because the new standards “rely on different math principles”. The weaknesses are unrelated to Anthropic's lattice papers.</li>
+<li>Everyone should follow the NSA's steps. Both firms move migration of their own systems “from several years out to the first half of 2027”.</li>
+<li>Both test models' cryptographic ability before release. Slowing legitimate research will not stop adversaries from making similar discoveries.</li>
+<li>Access to the findings is restricted, security around the most capable models is tightened, and methods and exact timelines are <strong>not published</strong>. Safeguards are added so models do not help develop new attacks on widely used cryptography.</li>
+</ol>
+<div class="callout">What the statement does <strong>not</strong> say: any algorithm name, curve, key size, whether the attack is classical or quantum, or any date of discovery.</div>
+
+<h2 id="ecc">The elliptic-curve question</h2>
+<h3>New: a public algorithm (15–16 December)</h3>
+<p>Kaiyi Zhang, a researcher at Tsinghua University, posted a series of preprints on GitHub and on the maths preprint server Hexagon. They claim a <strong>subexponential classical algorithm for the discrete logarithm on every elliptic curve</strong>, the hard problem under ECDSA, ECDH and Ed25519. The best established general attack, Pollard's rho, needs exponential time. Earlier claims of this kind (Ruhr University Bochum and MPI-SP on 28 October, Zhejiang University in November) depend on unreviewed OpenAI results. This one claims to need no such assumption and comes with a machine-checked proof. The author says OpenAI Codex did most of the design, proofs and writing, and that no part has yet been both checked and understood by a human.</p>
+<ul>
+<li><strong>What is machine-checked:</strong> a Lean 4 proof that <em>some</em> algorithm runs in time L<sub>q</sub>[1/2, c] for an unspecified constant c. The proof uses only Lean's three standard axioms. Whether the formal statement matches the real problem has not been reviewed independently.</li>
+<li><strong>What is not:</strong> the concrete constant (√12) of the faster algorithm, which rests on a 37-page mathematical argument awaiting review.</li>
+<li><strong>Practical impact:</strong> none for real keys on first estimates. Bitcoin developer Tim Ruffing estimates it beats Pollard's rho only on curves above about 20,000 bits, probably above 100,000. Real curves have 256 to 521 bits. Alfred Menezes estimates it costs millions of times more than generic attacks on 256-bit curves. Matt Corallo calls it a “theoretical chink in the armor”, and such first results are often improved.</li>
+<li><strong>Not the undisclosed finding:</strong> nothing links it to the weakness Anthropic and OpenAI reported. Bitcoin developer Tim Ruffing had already urged on 12 December that Bitcoin move off its curve quickly, because of the labs' undisclosed findings, not this preprint.</li>
+<li><strong>Unconfirmed claims around it</strong>, seen only in social-media posts: rapid follow-up improvements, desktop-sized memory, and that the author's ChatGPT account was banned. Talk of 256-bit curves dropping to 80-bit security is the author's own speculation about unreleased lab models.</li>
+</ul>
+<h3>Evidence for</h3>
+<ul>
+<li><strong>New York Times</strong> (7–8 Dec, unnamed sources): the weakness is in elliptic-curve cryptography, possibly a “weaker version”; Anthropic found it in October, OpenAI largely replicated it in November; some sources say it is neither theoretical nor quantum-dependent; the Times could not determine its severity.</li>
+<li><strong>Mozilla</strong> (3 Dec, primary): not briefed, but understands there was “a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem”.</li>
+<li><strong>NSA advisory</strong> (1–2 Dec; read via secondary sources because nsa.gov blocked automated access): tells operators to inventory first non-approved elliptic curves (anything other than P-384/P-521), EdDSA, pairing-based crypto, DSA and deprecated DH groups; RSA is not on that list. Filippo Valsorda's reading is that 256-bit curves are likely broken or significantly weaker. This is <strong>an inference</strong>, as is Bruce Schneier's note that he heard from a source that P-256 was broken, with no details.</li>
+<li><strong>Chrome</strong> (3 Dec, secondary): will distrust ECDSA P-256 CA keys from 15 March 2027. Google does not attribute this to the AI findings.</li>
+<li><strong>Ethereum Foundation</strong> (16 Dec, secondary): Justin Drake says a seven-person team has its own unpublished classical attack on elliptic curves, stronger than the public preprint, and advises large holders to move funds. No curve or cost named.</li>
+<li><strong>Brown University</strong> cryptographer Jeffrey Hoffstein (10 Dec, opinion): the elliptic-curve finding is “more serious” than the lattice one; a state actor could plausibly exploit it.</li>
+</ul>
+<h3>Evidence against, or for caution</h3>
+<ul>
+<li>No lab or agency has named a curve. The labs and agencies say there is no immediate public threat.</li>
+<li>Several Bitcoin developers say no concrete attack on Bitcoin's curve is known; no public Certicom-challenge curve has been solved. Blockstream's Jonas Nick calls the evidence “very thin”.</li>
+<li>A speculated attack of roughly cube-root cost would leave about 85 bits of security for 256-bit curves (P-384 about 128): serious, but not a practical break. This is speculation by commentators (Menezes, via Neil Madden).</li>
+</ul>
+<div class="callout warn"><strong>Reasonable reading.</strong> Elliptic curves are the best-supported guess, but it is a guess. The public preprint does not break real keys, but if it holds, it shows that the maths under elliptic curves is weaker than assumed. Plan as if classical risk to 256-bit curves is real, while knowing nothing public shows an exploitable attack.</div>
+
+<h2 id="rsa">The RSA question</h2>
+<ul>
+<li>The Financial Times reportedly said the findings did not break RSA-2048.</li>
+<li>The NSA advisory's priority list leaves RSA out and keeps RSA-3072 as a stopgap for some uses (secondary).</li>
+<li>The only RSA-positive datum: Cloudflare's CEO posted that anything using RSA or elliptic curves could be affected, answered “there are things worse than that” when asked about RSA-2048, then deleted or softened the posts. That is not evidence.</li>
+<li>A rumour that factoring is in P circulated before the lattice release; Aaronson said he could not confirm it.</li>
+</ul>
+<p><strong>Verdict on “probably RSA or ECC”:</strong> ECC is what the reporting points to. For RSA there is only negative or very weak evidence. Neither is confirmed.</p>
+
+<h2 id="bn254">Ethereum: BN254, BLS12-381 and an unpublished attack</h2>
+<p>On 6 December the Ethereum Foundation (Justin Drake, Antonio Sanso) said BN254 “should now be treated as insecure, including against classical, non-quantum attackers”, and told Tornado Cash users to withdraw. Ethereum's base layer is not at risk. The Foundation gave no technical detail and did not link this to the AI findings, and no source ties them together; press coverage did. The Register reports Vitalik Buterin estimating about 78 bits of effective security even without new attacks (secondary). BN254 is a pairing-friendly curve used in some zero-knowledge systems, not the curve behind ordinary web traffic or Bitcoin signatures.</p>
+<p>The same day Vitalik Buterin wrote on X that BLS12-381, the pairing curve Ethereum's validators sign with, is “no longer comfortably safe” and maybe within reach of a state (The Block, secondary). He based this on unnamed “whisper networks”, said he dislikes relying on rumours, and asked the AI labs to disclose which systems are affected. On 14 December he proposed 160-bit security as Ethereum's long-term level (primary, Ethereum Magicians forum).</p>
+<p><strong>16 December, the unpublished attack.</strong> In a webinar hosted by Ethereum Institutional, Justin Drake of the Ethereum Foundation said seven experts working with the Foundation had found a classical attack on elliptic curves that is “much more devastating” than the L[1/2] preprint published that week. They are examining its consequences before publishing it. Drake did not say which curves it affects, what it costs, whether it recovers keys, or whether AI was involved. He advised institutions with more than about $1 billion of client assets behind exposed public keys to move them relatively soon, and Tornado Cash users to withdraw within days; smaller holders were told not to panic. The recording exists, but these details come from press reports (Bitcoin.com and others), not from a transcript. The Foundation favours shipping its post-quantum upgrade, Hegotá, on Ethereum in Q1 2027.</p>
+<div class="callout warn"><strong>How to read it.</strong> This is the second unpublished claim of a classical attack on elliptic curves, after the labs' statement of 5 December, and this time it comes with advice to large holders to move funds. It is still a claim without details. Until a paper appears, treat it as a reason to speed up migration, not as proof that any curve is broken.</div>
+
+<h2 id="nsa">The NSA, the labs and research limits</h2>
+<p>Reuters (6 Dec, two anonymous sources) reported that the NSA is weighing security clearances for sensitive crypto work, limits on commercial users finding weaknesses, and a first look at significant findings; Google, OpenAI and Anthropic reportedly paused related work. The New York Times reported the NSA asked OpenAI and Anthropic to confine further work to a small team, and that one official said the NSA lacks legal authority to impose binding limits. The companies' statement says slowing legitimate research will not prevent adversaries from making similar discoveries. None of this is confirmed by the NSA or the labs.</p>
+<p>The ONCD, NSA and CISA joint statement of 2 December (primary, White House PDF) says recent advances “do not present an immediate and widespread threat”, and urges industry and government to “expeditiously upgrade”. It is calmer than the headlines.</p>
+
+<h2 id="july">Earlier in 2026: verified AI cryptanalysis</h2>
+<ul>
+<li><strong>28 July, Anthropic</strong> (primary, vendor self-report): HAWK key recovery; reduced-round AES-128, LEA and Serpent attacks. See <a href="symmetric.html#ai">symmetric</a> and <a href="pqc.html#failed">post-quantum</a> pages.</li>
+<li><strong>3 and 19 September:</strong> RSA-260 and RSA-896 factored using AI-written GPU code and the standard algorithm. See <a href="asymmetric.html#records">the factoring records</a>.</li>
+<li><strong>May:</strong> a security researcher used Claude Opus 4.8 to find a critical counterfeiting bug in Zcash's Orchard protocol, in place since 2022 (secondary source).</li>
+<li><strong>26 October:</strong> OpenAI said an internal model disproved the Exponential Time Hypothesis, with independent review pending (secondary). CIRG's statement mentions classical slightly sub-exponential attacks on structured lattices that rely on it. <strong>This was not independently confirmed</strong> and is a thread to follow.</li>
+</ul>
+
+<h2 id="hype">Claims worth debunking</h2>
+<ul>
+<li><strong>“Quantum computers broke RSA” (China, D-Wave).</strong> An older episode: a Shanghai University paper factored numbers of up to about 50 bits and attacked a 22-bit key with a quantum annealer. Experts called it overblown; annealing has no known speed-up for general factoring. The research found no new 2026 claim of this kind.</li>
+<li><strong>“AI is breaking elliptic-curve encryption and traffic may already be compromised.”</strong> A vendor claim with no agency or lab backing, flagged by a PQC news site.</li>
+<li><strong>“AI broke RSA.”</strong> Headlines about the 896-bit record. Both records used the standard algorithm; real RSA keys are 1,152 bits or more beyond the record <span class="tag reported">secondary</span>.</li>
+</ul>
+
+<h2 id="gaps">Gaps and conflicts</h2>
+<ul>
+<li>The four lattice PDFs were not read; authors are not listed in the README.</li>
+<li>The NSA, CISA and ANSSI primary texts were not available to the research tools; NYT and FT originals were not read.</li>
+<li>Dates conflict: the NSA advisory is dated 1, 2 or 3 December in different sources (the PDF path says 1 Dec; the joint statement says 2 Dec). NIST's statement is dated 3 or 4 December. Anthropic's lattice release is a Monday (30 Nov) in most sources.</li>
+<li>AI-found bugs in crypto libraries (such as the two CVEs Anthropic cites), AI formal verification and results from other labs were not researched.</li>
+<li>The story is developing: apart from the elliptic-curve preprint of 15–16 December, anything after 13 December is not covered.</li>
+<li>The Lean proof of the elliptic-curve preprint was inspected (no gaps, only standard axioms) but not rebuilt here. Social-media posts about it were not readable.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026 · <a href="sources.html">Sources &amp; method</a></p></div></footer>
+</body>
+</html>

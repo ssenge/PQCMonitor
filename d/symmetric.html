@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symmetric cryptography: AES, ChaCha20 and hashes in 2026</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html">By technology</a><a href="symmetric.html" class="on">Symmetric</a><a href="asymmetric.html">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html">AI results</a><a href="regulators.html">Authorities</a><a href="sources.html">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html">← Back to the story</a></p>
+  <p class="kicker">Details · Symmetric</p>
+  <h1>Symmetric cryptography</h1>
+  <p class="lede">AES, ChaCha20, SHA-2, SHA-3 and message authentication codes. The part of the handshake that is not in trouble.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>Summary</h2>
+<p><strong>Solid.</strong> No practical attack on full AES, ChaCha20 or SHA-2/3 is known, classically or with quantum computers. Quantum search (Grover) only halves the key strength, so AES-256 keeps about 128 bits. The July 2026 AI attacks hit cut-down versions of ciphers, not the real ones.</p></div>
+<div class="toc"><a href="#what">What it is</a><a href="#grover">Quantum: Grover</a><a href="#classical">Classical attacks</a><a href="#ai">AI results 2026</a><a href="#table">Verdict table</a></div>
+
+<h2 id="what">What symmetric cryptography does</h2>
+<p>Both sides hold the <strong>same secret key</strong>. The key scrambles the data and the same key unscrambles it. It is fast, so it protects the bulk of all traffic: web pages, disks, VPN tunnels, messaging. Hash functions (SHA-2, SHA-3) are keyless fingerprints used inside signatures and for integrity.</p>
+<p><strong>“Bits of security”</strong> counts the work an attacker needs: 128 bits means about 2<sup>128</sup> operations, a number so large that no foreseeable classical machine can reach it. Each extra bit doubles the work.</p>
+
+<h2 id="grover">The quantum threat: Grover's algorithm</h2>
+<span class="level">Simple</span>
+<p>Brute-forcing a key means trying keys until one works. A quantum computer running Grover's algorithm can search a space of N keys in about √N steps instead of N. That is a <strong>square-root speed-up, not a collapse</strong>: a 256-bit key behaves like a 128-bit key, which is still far out of reach.</p>
+<p>Unlike Shor's algorithm against RSA, doubling the key size fully restores the margin. That is why the advice is simply to use AES-256 where you choose the size.</p>
+<span class="level">One level deeper</span>
+<div class="math-block">classical search of 2^k keys  :  about 2^k trials
+Grover search of 2^k keys     :  about 2^(k/2) quantum iterations
+AES-128 → ~2^64 iterations     AES-256 → ~2^128 iterations</div>
+<p>Grover's iterations are <strong>inherently sequential</strong>. Running them in parallel on many machines gives much less than a full square-root benefit, and every step needs error-corrected quantum operations. NIST's own cost estimate for key search against AES-128 is about 2<sup>170</sup>/MAXDEPTH quantum gates (against about 2<sup>143</sup> classical gates), where MAXDEPTH caps how long a quantum circuit can run. For realistic depth limits this keeps AES-128 out of reach, which is why NIST treats it as acceptable and why AES-256 is the conservative choice for long-term secrets.</p>
+<p class="small muted">Source: NIST PQC security-strength discussion [primary, page read by the research agent]. NSA's CNSA 2.0 (2022) specifies AES-256 and SHA-384/512 for national-security systems.</p>
+
+<h2 id="classical">Classical attacks on full AES</h2>
+<p>After more than 25 years of public analysis, the best published attack on full AES-128 (a “biclique” attack from 2011) is only about a factor of 3–4 faster than brute force. It is not practical. No known attack gets near breaking AES-192 or AES-256 either. ChaCha20 and SHA-3 have similarly clean records; SHA-1 and MD5 are the known broken hashes and are already retired.</p>
+<p class="small muted">Biclique figure from the published literature (2011), not re-fetched in this research round.</p>
+
+<h2 id="ai">What the 2026 AI results changed</h2>
+<p>On <strong>28 July 2026</strong> Anthropic's Frontier Red Team published results from an unreleased model (“Claude Mythos Preview”) on several ciphers. All are <em>reduced-round</em> versions, meaning the cipher with some of its internal rounds removed. Attacks on reduced versions are the normal way cryptanalysts measure how much safety margin a design has.</p>
+<table>
+<thead><tr><th>Target</th><th>Result</th><th>Does it threaten the real cipher?</th></tr></thead>
+<tbody>
+<tr><td>AES-128, 7 of 10 rounds</td><td>Meet-in-the-middle attack with a new “Möbius Bridge” fingerprint; 200–800× faster than the previous best attack, depending on the metric.</td><td>No. Not a break of full AES; Anthropic says it would cost hundreds of millions of dollars to implement. Three rounds of margin remain.</td></tr>
+<tr><td>LEA, 13 of 24 rounds</td><td>Practical key recovery in under an hour on a desktop (preliminary).</td><td>No. LEA is a Korean standard cipher; the full 24 rounds are untouched.</td></tr>
+<tr><td>Serpent-128, 6 of 32 rounds</td><td>Practical attack.</td><td>No. Large margin remains.</td></tr>
+<tr><td>Salsa20, Poseidon, SHA-1</td><td>Less than 10× improvements.</td><td>No practical impact.</td></tr>
+</tbody></table>
+<p><strong>How reliable is this?</strong> Anthropic released papers and code, and the claims are of the “expected kind” for cryptanalysis. But it is a <strong>vendor self-report</strong>; this research did not find independent confirmation, and the page you are reading was drafted with a Claude model.</p>
+<div class="callout"><strong>Bottom line.</strong> The AI results show that models can now do competent cryptanalysis of ciphers. They do not show that AES, ChaCha20 or SHA-2/3 are weakened in practice.</div>
+
+<h2 id="table">Verdict table</h2>
+<table>
+<thead><tr><th>Primitive</th><th>Classical attacker</th><th>Quantum attacker</th><th>Advice</th></tr></thead>
+<tbody>
+<tr><td>AES-256, ChaCha20 (256-bit)</td><td>Solid</td><td>Solid (about 128 bits left)</td><td>Use for long-term secrets.</td></tr>
+<tr><td>AES-128</td><td>Solid</td><td>Probably fine (Grover is serial and costly)</td><td>Acceptable; prefer 256 where cheap.</td></tr>
+<tr><td>SHA-256 / SHA-3-256</td><td>Solid</td><td>Solid (Grover halves preimage strength; no quantum shortcut for collisions is practical)</td><td>Use SHA-384/512 for the longest horizons.</td></tr>
+<tr><td>HMAC, KMAC</td><td>Solid</td><td>Solid with 256-bit keys</td><td>Unchanged.</td></tr>
+<tr><td>SHA-1, MD5</td><td>Broken (collisions)</td><td>n/a</td><td>Retire.</td></tr>
+</tbody></table>
+<p class="small muted">Quantum hash-collision estimates are background knowledge (not re-verified in this round). Sources: <a href="sources.html">Sources &amp; method</a>.</p>
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026 · <a href="sources.html">Sources &amp; method</a></p></div></footer>
+</body>
+</html>

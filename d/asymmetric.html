@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSA, Diffie-Hellman and elliptic curves: state in 2026</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html">By technology</a><a href="symmetric.html">Symmetric</a><a href="asymmetric.html" class="on">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html">AI results</a><a href="regulators.html">Authorities</a><a href="sources.html">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html">← Back to the story</a></p>
+  <p class="kicker">Details · Asymmetric</p>
+  <h1>RSA, Diffie-Hellman and elliptic curves</h1>
+  <p class="lede">The public-key cryptography that sets up almost every secure connection, and the one family a quantum computer is known to break.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>Summary</h2>
+<p><strong>Safe against today's computers as far as anyone has shown; breakable by a large future quantum computer; and with a question mark over elliptic curves after the 5 December AI statement and the Ethereum Foundation's warning of 16 December.</strong></p>
+<p>Records: the largest RSA number factored is 896 bits (September 2026, ordinary methods); real keys are 2048 bits or more. Quantum estimates for breaking RSA-2048 or 256-bit elliptic curves have dropped from about a billion qubits to tens or hundreds of thousands under favourable assumptions, but no machine of that size or quality exists.</p></div>
+<div class="toc"><a href="#what">What it does</a><a href="#shor">Shor's algorithm</a><a href="#estimates">Qubit estimates</a><a href="#hardware">Hardware today</a><a href="#records">Classical records</a><a href="#timeline">When?</a><a href="#hndl">Harvest now</a><a href="#unknown">The open question</a></div>
+
+<h2 id="what">What asymmetric cryptography does</h2>
+<p>Each party has a <strong>public key</strong> (shared with everyone) and a <strong>private key</strong> (kept secret). Two jobs matter:</p>
+<ul><li><strong>Key exchange</strong> (Diffie-Hellman, ECDH, X25519, RSA key transport): two strangers agree on a shared secret over an open network.</li>
+<li><strong>Digital signatures</strong> (RSA, ECDSA, Ed25519): prove a message or certificate came from the key's owner.</li></ul>
+<p>Security rests on a maths problem that is easy to do forwards and believed hard to reverse: multiplying two large primes is easy, factoring the product is hard (RSA). Adding a point to itself <em>k</em> times on an elliptic curve is easy, finding <em>k</em> is hard (elliptic-curve discrete logarithm, ECDLP). Elliptic curves reach the same security with much shorter keys (256 bits instead of 3072).</p>
+
+<h2 id="shor">Shor's algorithm</h2>
+<span class="level">Simple</span>
+<p>Both hard problems secretly contain a <strong>repeating pattern</strong>. A quantum computer can find the length of such a pattern very quickly by letting many possibilities interfere, like waves that reinforce at the right answer and cancel elsewhere. Peter Shor showed this in 1994. Classical computers have no known shortcut.</p>
+<p>The result is a <strong>fast algorithm</strong>, not merely a faster brute force. Doubling the RSA key size makes the quantum attack only moderately more expensive, so bigger keys do not rescue RSA or elliptic curves. That is why replacements built on different maths are needed.</p>
+<span class="level">One level deeper</span>
+<div class="math-block">Factoring N:
+  pick random a; find the order r of a mod N   (smallest r with a^r ≡ 1 mod N)
+  quantum part: superpose x, compute a^x mod N, apply a Quantum Fourier Transform
+                → measurement reveals a multiple of 2^k / r with high probability
+  classical part: continued fractions recover r; gcd(a^(r/2) ± 1, N) gives the factors
+
+ECDLP (given P and Q = kP): same idea on the pair (a, b) → aP + bQ; the QFT finds the hidden lattice → k</div>
+<p>Cost for an n-bit RSA modulus (Gidney &amp; Ekerå 2019): about 3n + 0.002·n·lg n logical qubits and 0.3·n³ + 0.0005·n³·lg n Toffoli gates. A 256-bit elliptic curve needs far fewer gates than RSA-2048 (roughly 70–90 million versus billions) because the key is shorter, so elliptic curves are expected to fall <em>before</em> RSA.</p>
+<p class="small muted">Sources: arXiv 1905.09749 (read); Aaronson blog; Quantum Insider summary of the 2026 papers (secondary).</p>
+
+<h2 id="estimates">How many qubits? Every published estimate</h2>
+<p>A <strong>logical qubit</strong> is an error-corrected qubit built from many noisy <strong>physical qubits</strong>. These estimates count physical qubits.</p>
+<div class="chart-box">
+<svg viewBox="0 0 960 580" role="img" aria-labelledby="qc-t qc-d" class="chart">
+<title id="qc-t">Physical qubits needed to break RSA-2048 and 256-bit elliptic curves, by published estimate</title>
+<desc id="qc-d">Horizontal bars on a logarithmic scale. RSA-2048 estimates fall from about one billion qubits in 2012 to about 22,600 cat qubits in October 2026. Elliptic-curve estimates range from under 500 thousand to about 26 thousand. Reference lines mark the largest superconducting chip (1,121 qubits) and the largest neutral-atom array (6,100 atoms).</desc>
+<rect x="20" y="14" width="12" height="12" rx="2" fill="#3D6BFF"/><text x="38" y="24" class="lg">Surface code (2019-style)</text>
+<rect x="242.0" y="14" width="12" height="12" rx="2" fill="#A9BDFF"/><text x="260.0" y="24" class="lg">qLDPC (long-range links)</text>
+<rect x="456.8" y="14" width="12" height="12" rx="2" fill="#E0A93B"/><text x="474.8" y="24" class="lg">Cat qubits (company estimate)</text>
+<rect x="707.6" y="14" width="12" height="12" rx="2" fill="#3CCBB0"/><text x="725.6" y="24" class="lg">Neutral atoms</text>
+<line x1="330.0" y1="58" x2="330.0" y2="452" class="grid"/>
+<text x="330.0" y="474" class="tick" text-anchor="middle">1 K</text>
+<line x1="428.3" y1="58" x2="428.3" y2="452" class="grid"/>
+<text x="428.3" y="474" class="tick" text-anchor="middle">10 K</text>
+<line x1="526.7" y1="58" x2="526.7" y2="452" class="grid"/>
+<text x="526.7" y="474" class="tick" text-anchor="middle">100 K</text>
+<line x1="625.0" y1="58" x2="625.0" y2="452" class="grid"/>
+<text x="625.0" y="474" class="tick" text-anchor="middle">1 M</text>
+<line x1="723.3" y1="58" x2="723.3" y2="452" class="grid"/>
+<text x="723.3" y="474" class="tick" text-anchor="middle">10 M</text>
+<line x1="821.7" y1="58" x2="821.7" y2="452" class="grid"/>
+<text x="821.7" y="474" class="tick" text-anchor="middle">100 M</text>
+<line x1="920.0" y1="58" x2="920.0" y2="452" class="grid"/>
+<text x="920.0" y="474" class="tick" text-anchor="middle">1 B</text>
+<text x="625.0" y="496" class="tick" text-anchor="middle">physical qubits (logarithmic scale)</text>
+<text x="20" y="93" class="hd">Breaking RSA-2048</text>
+<text x="318" y="127" class="rl" text-anchor="end">2012 · Fowler et al.</text>
+<rect x="330" y="112" width="590.0" height="20" rx="3" fill="#3D6BFF"/>
+<text x="910.0" y="127" class="vl" text-anchor="end">≈ 1 billion</text>
+<text x="318" y="165" class="rl" text-anchor="end">2019 · Gidney & Ekerå</text>
+<rect x="330" y="150" width="422.9" height="20" rx="3" fill="#3D6BFF"/>
+<text x="760.9" y="165" class="vl">≈ 20 million</text>
+<text x="318" y="203" class="rl" text-anchor="end">May 2025 · Gidney</text>
+<rect x="330" y="188" width="295.0" height="20" rx="3" fill="#3D6BFF"/>
+<text x="633.0" y="203" class="vl">< 1 million</text>
+<text x="318" y="241" class="rl" text-anchor="end">Feb 2026 · Webster et al. “Pinnacle”</text>
+<rect x="330" y="226" width="196.7" height="20" rx="3" fill="#A9BDFF"/>
+<text x="534.7" y="241" class="vl">< 100 thousand</text>
+<text x="318" y="279" class="rl" text-anchor="end">Oct 2026 · Alice & Bob</text>
+<rect x="330" y="264" width="133.1" height="20" rx="3" fill="#E0A93B"/>
+<text x="471.1" y="279" class="vl">≈ 22.6 thousand</text>
+<text x="20" y="317" class="hd">Breaking elliptic-curve crypto (256-bit)</text>
+<text x="318" y="351" class="rl" text-anchor="end">Mar 2026 · Google Quantum AI</text>
+<rect x="330" y="336" width="265.4" height="20" rx="3" fill="#3D6BFF"/>
+<text x="603.4" y="351" class="vl">< 500 thousand</text>
+<text x="318" y="389" class="rl" text-anchor="end">Mar 2026 · Cain, Preskill et al.</text>
+<rect x="330" y="374" width="139.1" height="20" rx="3" fill="#3CCBB0"/>
+<text x="477.1" y="389" class="vl">≈ 26 thousand</text>
+<text x="318" y="427" class="rl" text-anchor="end">Oct 2026 · Alice & Bob (secp256k1)</text>
+<rect x="330" y="412" width="145.3" height="20" rx="3" fill="#E0A93B"/>
+<text x="483.3" y="427" class="vl">≤ 30 thousand</text>
+<line x1="334.9" y1="58" x2="334.9" y2="444" class="ref"/>
+<text x="340.9" y="514" class="refl">▲ 1,121: largest superconducting chip (IBM Condor, 2023)</text>
+<line x1="407.2" y1="58" x2="407.2" y2="444" class="ref"/>
+<text x="413.2" y="530" class="refl">▲ 6,100: largest atom array (Caltech, 2025)</text>
+</svg>
+</div>
+<p class="small muted">Bars: published estimates. Red dashed lines: largest machines that exist today, mostly without the error correction an attack needs.</p>
+<div class="takeaways">
+  <div><b>Estimates fell ~40,000×</b>From about a billion qubits (2012) to tens of thousands under the most favourable 2026 assumptions.</div>
+  <div><b>Hardware is far from it</b>Google's elliptic-curve estimate needs about 1,200–1,450 error-corrected logical qubits; the best demonstrations show tens.</div>
+  <div><b>Experts disagree on when</b>2025 survey of 26 experts: 28–49% chance within 10 years, 51–70% within 15 (secondary source).</div>
+</div>
+<table>
+<thead><tr><th>Date</th><th>Target</th><th>Physical qubits</th><th>Run time</th><th>Hardware assumption</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>2012</td><td>RSA-2048</td><td>≈ 1 billion</td><td>n/a</td><td>Surface code</td><td>Cited in Gidney–Ekerå 2019 (1905.09749)</td></tr>
+<tr><td>May 2019</td><td>RSA-2048</td><td>≈ 20 million</td><td>≈ 8 hours</td><td>1e-3 gate error, 1 µs cycle</td><td>Gidney &amp; Ekerå, 1905.09749 (read)</td></tr>
+<tr><td>Jun 2023</td><td>ECC-256</td><td>≈ 7–9 million</td><td>≈ 10 min per key</td><td>Photonic-style, non-local links</td><td>Litinski, 2306.08585 (abstract)</td></tr>
+<tr><td>21 May 2025</td><td>RSA-2048</td><td>&lt; 1 million</td><td>&lt; 1 week</td><td>Same as 2019</td><td>Gidney, 2505.15917 (abstract)</td></tr>
+<tr><td>12 Feb 2026</td><td>RSA-2048</td><td>&lt; 100,000</td><td>≈ 1 month (paper's example)</td><td>qLDPC codes, long-range links</td><td>Webster et al. (Iceberg Quantum), 2602.11457 (abstract). Later versions claim 72–99 k and 3.7–5 days (company release)</td></tr>
+<tr><td>30 Mar 2026</td><td>ECC-256 / secp256k1</td><td>&lt; 500,000</td><td>≈ 9–23 min per key</td><td>Superconducting, planar, same as 2025</td><td>Babbush et al., Google Quantum AI, 2603.28846 (abstract). ≤ 1,200–1,450 logical qubits, ≤ 70–90 M Toffolis</td></tr>
+<tr><td>30 Mar 2026</td><td>ECC-256</td><td>≈ 26,000 (down to ~10,000 slower)</td><td>days</td><td>Neutral atoms, high-rate codes</td><td>Cain, Preskill et al., 2603.28627 (abstract)</td></tr>
+<tr><td>27 Oct 2026</td><td>RSA-2048</td><td>≈ 22,600 cat qubits</td><td>3.14 days</td><td>Cat qubits, strongly biased noise</td><td>Pappalardo et al. (Alice &amp; Bob), 2610.37839 (abstract). Company estimate</td></tr>
+<tr><td>27 Oct 2026</td><td>secp256k1</td><td>≤ 30,000 cat qubits</td><td>≈ 1 hour</td><td>Cat qubits</td><td>Same paper</td></tr>
+<tr><td>18 Dec 2026</td><td>RSA-2048</td><td>1,388 logical qubits (≈ 1,200 in a slower variant)</td><td>not stated</td><td>Any error-corrected hardware</td><td>Alice &amp; Bob, “Shor Cuts” (company release). Down from 1,432 logical qubits (Gidney 2025), with 16% fewer gates; logical, not physical qubits, so not in the chart</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Read with care.</strong> The rows use different hardware models, so they are not a single machine improving. After 2025, much of the reduction comes from <em>assumed hardware</em> (long-range connectivity, noise-biased qubits), not only better algorithms. Gidney has said he sees no further 10× gain under the 2019 assumptions. Google withheld its attack circuits and published a zero-knowledge proof of its resource claim. Critics note the harder decoding and engineering needed for qLDPC codes on superconducting chips.</div>
+
+<h2 id="hardware">What hardware exists today</h2>
+<ul>
+<li><strong>Largest superconducting chip:</strong> IBM Condor, 1,121 physical qubits (2023) <span class="tag reported">secondary</span>.</li>
+<li><strong>Largest neutral-atom array:</strong> 6,100 caesium atoms held in tweezers, coherence ≈ 12.6 s (Caltech, <em>Nature</em>, September 2025). An array, not an error-corrected computer.</li>
+<li><strong>Error-corrected qubits:</strong> demonstrations of up to about 48 logical qubits (Quantinuum Helios) and up to 96 (QuEra/Harvard) have been reported <span class="tag reported">vendor / secondary</span>. Google showed error rates falling as the code grows (“below threshold”, December 2024).</li>
+<li><strong>Roadmaps:</strong> IBM Starling, 2029: 200 logical qubits and 100 million gates (IBM's own page). Quantinuum targets hundreds of logical qubits by 2029 <span class="tag reported">secondary</span>.</li>
+<li><strong>What an attack needs:</strong> on the order of 1,000+ logical qubits at very low error rates, running tens of millions to billions of operations. Today's best logical operations are orders of magnitude noisier.</li>
+<li><strong>Biggest number factored by Shor's algorithm:</strong> tiny (15 and 21; claims up to 35 with shortcuts). Larger “quantum factoring” headlines used non-Shor or hybrid tricks <span class="tag reported">secondary</span>.</li>
+</ul>
+
+<h2 id="records">Classical factoring records</h2>
+<table>
+<thead><tr><th>Number</th><th>Bits</th><th>Date</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>RSA-250</td><td>829</td><td>Feb 2020</td><td>CPUs, about 2,700 core-years (arXiv 2006.06197; figure secondary)</td></tr>
+<tr><td>RSA-260</td><td>862</td><td>3 Sep 2026</td><td>GPU version of CADO-NFS written largely by the Devin coding agent (Cognition); about 4,900 GPU-days, ≈ $400 k of idle capacity. “Essentially no algorithmic advancements.”</td></tr>
+<tr><td>RSA-896</td><td>896</td><td>19 Sep 2026</td><td>Stephen Weis with Claude; GPU CADO-NFS, up to 2,048 H100 GPUs, 10 days, about 30 GPU-years. No meaningful algorithmic improvement.</td></tr>
+</tbody></table>
+<p>Both 2026 records are an <strong>engineering and cost win</strong> using the standard number-field sieve, not a new attack. RSA-1024 and RSA-2048 remain unfactored. One estimate puts RSA-2048 at about 91 billion times the work of RSA-260 <span class="tag reported">secondary</span>; the figure of about $30 M of GPU time for RSA-1024 is an extrapolation by the RSA-260 author, not a demonstration.</p>
+
+<h2 id="timeline">When could a quantum computer do it?</h2>
+<p>Nobody knows. The most-cited expert survey (Global Risk Institute and evolutionQ, 2025 edition, 26 experts) gives a 28–49% chance of a cryptographically relevant quantum computer within 10 years and 51–70% within 15 <span class="tag reported">secondary; page blocked to automated reading</span>. Germany's BSI says such a machine is likely within at most 15 years (by 2040 or earlier). Google set 2029 as its own target to finish migrating, citing store-now-decrypt-later as a present risk (blog dated 25 March 2026, primary).</p>
+
+<h2 id="hndl">Harvest now, decrypt later</h2>
+<p>Encrypted traffic can be recorded today and decrypted once a quantum computer exists. This hits <strong>confidentiality of long-lived data</strong> first: state secrets, health records, trade secrets, anything with a 10-year shelf life. <strong>Signatures</strong> are different: a forged signature only matters once the machine exists, so migration of key exchange comes first and signatures can follow, though long-lived roots of trust and firmware need early planning.</p>
+
+<h2 id="unknown">The open question: the December AI finding</h2>
+<p>On 5 December Anthropic and OpenAI said researchers at each company separately found weaknesses in “some of the cryptography that protects the internet”. They did not name the algorithm. The New York Times, citing unnamed sources, reported elliptic curves and possibly only a weaker version; the Financial Times reported RSA-2048 was not broken. Mozilla said it understood there was a substantial <em>classical</em> advance against at least one widely used public-key system. Everything beyond that is speculation. See <a href="ai.html">the AI page</a> for the evidence, sorted into confirmed, reported and speculation.</p>
+<p>Separately, on 15–16 December a researcher published a largely AI-generated, partly machine-checked <em>classical</em> algorithm for discrete logarithms on every elliptic curve. If it holds, it is a major theoretical result, but on first estimates it is slower than existing attacks at any real key size. <a href="ai.html#ecc">Details →</a></p>
+<p>What this means in practice is the same as before, only more urgent: if the elliptic-curve story is right, it adds a <em>classical</em> risk on top of the quantum one; if not, the quantum timeline alone already justifies migration.</p>
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026 · <a href="sources.html">Sources &amp; method</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What NIST, NSA, the EU, BSI and BaFin say about post-quantum migration</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html">By technology</a><a href="symmetric.html">Symmetric</a><a href="asymmetric.html">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html">AI results</a><a href="regulators.html" class="on">Authorities</a><a href="sources.html">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html">← Back to the story</a></p>
+  <p class="kicker">Details · Authorities</p>
+  <h1>What the authorities say</h1>
+  <p class="lede">NIST, the US government, the EU, Germany's BSI and BaFin: dates, wording, and how binding each one is.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>Summary</h2>
+<p>All of them say the same thing: <strong>start now, protect the highest-risk systems by the end of 2030, and have as much as feasible migrated by 2035.</strong> NIST will remove RSA and elliptic-curve signatures and key exchange from its standards: deprecated after 2030, disallowed after 2035. They differ in how binding they are and in tone: the US joint statement says there is no immediate and widespread threat, while the NSA advisory says to accelerate immediately.</p>
+<p>The NSA is the strongest voice: its advisory tells national-security system owners to accelerate the transition immediately (secondary reading). The US federal deadlines that are actually binding, however, come from a presidential order and an OMB memo.</p></div>
+<div class="toc"><a href="#master">Master timeline</a><a href="#nist">NIST</a><a href="#us">US government</a><a href="#nsa">NSA</a><a href="#eu">EU</a><a href="#de">Germany: BSI</a><a href="#bafin">BaFin</a><a href="#others">Others</a><a href="#conflicts">Conflicts</a></div>
+
+<p><span class="tag confirmed">Primary</span> = the research agent read the official text. <span class="tag reported">Secondary</span> = press or law-firm summary only.</p>
+
+<h2 id="master">Master timeline</h2>
+<div class="chart-box">
+<svg viewBox="0 0 960 452" role="img" aria-labelledby="tl-t tl-d" class="chart">
+<title id="tl-t">Migration milestones set by authorities, 2026 to 2035</title>
+<desc id="tl-d">Six lanes: NIST, US federal, EU, Germany, BaFin and NSA. Most deadlines cluster at the end of 2030 for high-risk systems and the end of 2035 for everything else.</desc>
+<line x1="215.0" y1="36" x2="215.0" y2="424" class="grid"/>
+<text x="250.0" y="28" class="tick" text-anchor="middle">2026</text>
+<line x1="285.0" y1="36" x2="285.0" y2="424" class="grid"/>
+<text x="320.0" y="28" class="tick" text-anchor="middle">2027</text>
+<line x1="355.0" y1="36" x2="355.0" y2="424" class="grid"/>
+<text x="390.0" y="28" class="tick" text-anchor="middle">2028</text>
+<line x1="425.0" y1="36" x2="425.0" y2="424" class="grid"/>
+<text x="460.0" y="28" class="tick" text-anchor="middle">2029</text>
+<line x1="495.0" y1="36" x2="495.0" y2="424" class="grid"/>
+<text x="530.0" y="28" class="tick" text-anchor="middle">2030</text>
+<line x1="565.0" y1="36" x2="565.0" y2="424" class="grid"/>
+<text x="600.0" y="28" class="tick" text-anchor="middle">2031</text>
+<line x1="635.0" y1="36" x2="635.0" y2="424" class="grid"/>
+<text x="670.0" y="28" class="tick" text-anchor="middle">2032</text>
+<line x1="705.0" y1="36" x2="705.0" y2="424" class="grid"/>
+<text x="740.0" y="28" class="tick" text-anchor="middle">2033</text>
+<line x1="775.0" y1="36" x2="775.0" y2="424" class="grid"/>
+<text x="810.0" y="28" class="tick" text-anchor="middle">2034</text>
+<line x1="845.0" y1="36" x2="845.0" y2="424" class="grid"/>
+<text x="880.0" y="28" class="tick" text-anchor="middle">2035</text>
+<line x1="915.0" y1="36" x2="915.0" y2="424" class="grid"/>
+<line x1="284.4" y1="36" x2="284.4" y2="424" class="today"/>
+<text x="284.4" y="442" class="todayl" text-anchor="middle">today (29 Dec 2026)</text>
+<text x="201" y="78" class="rl" text-anchor="end">NIST</text>
+<line x1="215.0" y1="74" x2="915.0" y2="74" class="lane"/>
+<circle cx="272.4" cy="74" r="6" class="dot "/>
+<text x="272.4" y="96" class="ml" text-anchor="middle">IR 8547 final</text>
+<circle cx="565.0" cy="74" r="6" class="dot hot"/>
+<text x="565.0" y="62" class="ml" text-anchor="middle">deprecated after 2030</text>
+<circle cx="915.0" cy="74" r="6" class="dot "/>
+<text x="919.0" y="96" class="ml" text-anchor="end">disallowed after 2035</text>
+<text x="201" y="140" class="rl" text-anchor="end">US federal (EO 14412)</text>
+<line x1="215.0" y1="136" x2="915.0" y2="136" class="lane"/>
+<circle cx="565.0" cy="136" r="6" class="dot hot"/>
+<text x="565.0" y="124" class="ml" text-anchor="middle">key exchange</text>
+<circle cx="635.0" cy="136" r="6" class="dot "/>
+<text x="635.0" y="158" class="ml" text-anchor="middle">signatures</text>
+<circle cx="915.0" cy="136" r="6" class="dot "/>
+<text x="919.0" y="124" class="ml" text-anchor="end">full migration</text>
+<text x="201" y="202" class="rl" text-anchor="end">EU roadmap</text>
+<line x1="215.0" y1="198" x2="915.0" y2="198" class="lane"/>
+<circle cx="285.0" cy="198" r="6" class="dot "/>
+<text x="285.0" y="220" class="ml" text-anchor="middle">start</text>
+<circle cx="565.0" cy="198" r="6" class="dot hot"/>
+<text x="565.0" y="186" class="ml" text-anchor="middle">high-risk systems</text>
+<circle cx="915.0" cy="198" r="6" class="dot "/>
+<text x="919.0" y="220" class="ml" text-anchor="end">as many as feasible</text>
+<text x="201" y="264" class="rl" text-anchor="end">Germany (BSI / BMI)</text>
+<line x1="215.0" y1="260" x2="915.0" y2="260" class="lane"/>
+<circle cx="285.0" cy="260" r="6" class="dot "/>
+<text x="285.0" y="248" class="ml" text-anchor="middle">readiness, inventory</text>
+<circle cx="565.0" cy="260" r="6" class="dot hot"/>
+<text x="565.0" y="282" class="ml" text-anchor="middle">high risk done</text>
+<circle cx="915.0" cy="260" r="6" class="dot "/>
+<text x="919.0" y="248" class="ml" text-anchor="end">bulk done</text>
+<text x="201" y="326" class="rl" text-anchor="end">BaFin (financial sector)</text>
+<line x1="215.0" y1="322" x2="915.0" y2="322" class="lane"/>
+<circle cx="320.0" cy="322" r="6" class="dot "/>
+<text x="320.0" y="310" class="ml" text-anchor="middle">roadmap</text>
+<circle cx="355.0" cy="322" r="6" class="dot "/>
+<text x="355.0" y="344" class="ml" text-anchor="middle">governance</text>
+<circle cx="425.0" cy="322" r="6" class="dot "/>
+<text x="425.0" y="310" class="ml" text-anchor="middle">inventory</text>
+<circle cx="495.0" cy="322" r="6" class="dot "/>
+<text x="495.0" y="344" class="ml" text-anchor="middle">risk plan</text>
+<circle cx="565.0" cy="322" r="6" class="dot hot"/>
+<text x="565.0" y="310" class="ml" text-anchor="middle">critical systems</text>
+<circle cx="915.0" cy="322" r="6" class="dot "/>
+<text x="919.0" y="344" class="ml" text-anchor="end">all others</text>
+<text x="201" y="388" class="rl" text-anchor="end">NSA (CNSA 2.0)</text>
+<line x1="215.0" y1="384" x2="915.0" y2="384" class="lane"/>
+<circle cx="285.0" cy="384" r="6" class="dot "/>
+<text x="285.0" y="372" class="ml" text-anchor="middle">new NSS buys</text>
+</svg>
+</div>
+<p class="small muted">Each dot is a milestone; violet dots mark the end of 2030. NSA dates come from secondary reporting. NIST sets when algorithms leave its standards, the US order binds federal systems, the EU and German texts are recommendations, BaFin sets supervisory expectations.</p>
+<table>
+<thead><tr><th>Date</th><th>Body</th><th>What</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>May 2022</td><td>White House</td><td>NSM-10: 2035 as the target for federal migration</td><td><span class="tag confirmed">Primary</span> as cited by NIST IR 8547</td></tr>
+<tr><td>Dec 2022</td><td>US Congress</td><td>Quantum Computing Cybersecurity Preparedness Act (Pub. L. 117-260)</td><td><span class="tag confirmed">Primary</span> as cited in OMB M-26-15</td></tr>
+<tr><td>11 Jun 2025</td><td>EU NIS Cooperation Group</td><td>Coordinated Implementation Roadmap: start by end-2026, high-risk by end-2030, as many as feasible by 2035</td><td><span class="tag confirmed">Primary</span> as cited in the German guideline</td></tr>
+<tr><td>22 Jun 2026</td><td>US President</td><td>Executive Order 14412: PQC key establishment by 31 Dec 2030, signatures by 31 Dec 2031 for high-value assets and high-impact systems</td><td><span class="tag confirmed">Primary</span></td></tr>
+<tr><td>24 Jun 2026</td><td>OMB</td><td>M-26-15: agency plans within 120 days; five phases 2026–2035</td><td><span class="tag confirmed">Primary</span></td></tr>
+<tr><td>11 Sep / 12 Oct 2026</td><td>BMDS, BMI, BSI</td><td>National migration guideline (PDF dated 11 Sep, announced 12 Oct)</td><td><span class="tag confirmed">Primary</span></td></tr>
+<tr><td>27 Oct 2026</td><td>NIST</td><td>IR 8547 final: deprecated after 2030, disallowed after 2035</td><td><span class="tag confirmed">Primary</span></td></tr>
+<tr><td>1–2 Dec 2026</td><td>NSA</td><td>Advisory “Immediate Actions to Push Toward Post-Quantum”</td><td><span class="tag reported">Secondary</span> (nsa.gov blocked)</td></tr>
+<tr><td>2 Dec 2026</td><td>ONCD, NSA, CISA</td><td>Joint statement on recent advances: “do not present an immediate and widespread threat”; “expeditiously upgrade”</td><td><span class="tag confirmed">Primary</span> (White House PDF)</td></tr>
+<tr><td>3 Dec 2026</td><td>NIST</td><td>Statement: remains confident in PQC standards; more aggressive deprecation timeline to come</td><td><span class="tag confirmed">Primary</span> (NIST page, read by one agent); date varies by source</td></tr>
+<tr><td>6 Dec 2026</td><td>Reuters</td><td>NSA weighing limits on AI cryptography research</td><td><span class="tag reported">Secondary</span>, anonymous sources</td></tr>
+<tr><td>7 Dec 2026</td><td>BaFin</td><td>Aufsichtsmitteilung 11/2026 on quantum-computing ICT risks</td><td><span class="tag confirmed">Primary</span></td></tr>
+<tr><td>18 Dec 2026</td><td>IMY (Sweden, data protection)</td><td>Organisations with extensive or sensitive personal data should finish moving to quantum-safe encryption by 2030; no penalty named</td><td><span class="tag reported">Secondary</span></td></tr>
+<tr><td>28 Dec 2026</td><td>FSC (South Korea)</td><td>Financial-sector transition plan: a public-private body from January 2027, then an industry roadmap and guidelines; crypto exchanges to start migrating in Q4 2027 and expose fewer wallet public keys</td><td><span class="tag reported">Secondary</span> (The Block, citing the FSC release)</td></tr>
+<tr><td>1 Jan 2027</td><td>NSA (CNSA 2.0)</td><td>New national-security-system acquisitions must be CNSA 2.0 compliant</td><td><span class="tag reported">Secondary</span></td></tr>
+<tr><td>31 Dec 2030</td><td>NIST, US federal, EU, BSI, BaFin</td><td>Deprecation starts (NIST); federal key establishment; high-risk systems migrated (EU, BSI); critical systems (BaFin)</td><td>see sections</td></tr>
+<tr><td>2035</td><td>All of the above</td><td>NIST disallows; federal and EU/German/BaFin bulk migration complete</td><td>see sections</td></tr>
+</tbody></table>
+
+<h2 id="nist">NIST (United States)</h2>
+<p><strong>IR 8547, final, published 27 October 2026.</strong> “NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.” RSA, ECDSA, EdDSA, Diffie-Hellman and MQV are all listed as <em>deprecated after 2030, disallowed after 2035</em>. The 2024 draft only deprecated 112-bit-strength schemes; the final covers all strengths. ML-KEM-768 is the default. NIST allows hybrid modes in FIPS 140 validation but expects them to be temporary. The 2035 target from NSM-10 stays.</p>
+<p><strong>3 December statement:</strong> NIST remains confident in the security of its post-quantum standards and will soon publish a “more aggressive” timeline for deprecating quantum-vulnerable algorithms. <em>Plain language:</em> stop using RSA and elliptic curves for new systems after 2030, forbid them entirely after 2035, and possibly sooner.</p>
+
+<h2 id="us">US federal government</h2>
+<p><strong>Executive Order 14412</strong> “Securing the Nation Against Advanced Cryptographic Attacks” (22 June 2026): high-value assets and high-impact systems must use post-quantum key establishment by 31 December 2030 and post-quantum signatures by 31 December 2031; covered contractors comply by 31 December 2030. National security systems are excluded and handled by the NSA. Follow-ups due about 180 days after signing (around 19 December 2026) include a NIST pilot, a revision of the FIPS 140 validation programme, a proposed contractor rule and an NSA status report.</p>
+<p><strong>OMB M-26-15</strong> (24 June 2026): agencies deliver migration plans within 120 days; five phases (discovery 2026–27, pilots 2027–28, prioritised key-establishment migration 2028–30, signatures 2031, full migration 2035); systems that cannot support post-quantum or hybrid must be marked for replacement.</p>
+
+<h2 id="nsa">NSA, CISA and ONCD</h2>
+<ul>
+<li><strong>Joint statement, 2 December</strong> (primary): “recent SI advances do not present an immediate and widespread threat” and “it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure”. It sets no deadline. Press framing was stronger than the text.</li>
+<li><strong>NSA advisory</strong> (secondary): advises owners, operators and vendors of national security systems to “immediately accelerate” the transition. It lists algorithms to inventory first: non-approved elliptic curves, EdDSA, pairing-based crypto, DSA and deprecated DH groups.</li>
+<li><strong>CNSA 2.0</strong> (secondary): the 1 January 2027 date for new acquisitions is consistent across sources; other milestones in 2030–2033 and 2035 differ between sources and were not verified against the NSA text.</li>
+<li><strong>Research limits</strong> (anonymous sources only): see <a href="ai.html#nsa">the AI page</a>.</li>
+</ul>
+
+<h2 id="eu">European Union</h2>
+<p>The Commission's April 2024 recommendation and the NIS Cooperation Group's June 2025 roadmap ask member states to start by the end of 2026, protect high-risk use cases by the end of 2030, and migrate as many systems as feasible by 2035. The research read this through the German guideline, which adopts it. The EU primary text, ENISA, the ECB, the EBA and ESMA were not researched in this round.</p>
+
+<h2 id="de">Germany: BSI, BMI, BMDS</h2>
+<p><strong>National guideline “Nationale Umsetzung der EU-Roadmap zur Umstellung auf Post-Quanten-Kryptografie”</strong> (PDF header 11 September 2026, announced 12 October). Read in full by the research agent.</p>
+<ul>
+<li>Initial preparation and planning (“PQC-Readiness”) and first migration steps by <strong>end of 2026</strong>; initial crypto inventory by end-2026.</li>
+<li>High-risk use cases to be migrated “as soon as possible” and finished <strong>by the end of 2030 at the latest</strong>; as many systems as possible by <strong>2035</strong>.</li>
+<li>The deadlines are “dringende Empfehlungen” (urgent recommendations), to be made binding by the IT-Planungsrat and UP KRITIS by end-2026. For BSI-approved IT security products handling classified information, binding deadlines apply up to 2030.</li>
+<li><strong>BSI recommends hybrid schemes.</strong> New developments should use only quantum-safe methods.</li>
+<li>Context: BSI's 2025 status study sees a cryptographically relevant quantum computer as likely within at most 15 years (by 2040 or earlier).</li>
+</ul>
+<p>A secondary source claimed a split of 2030 (KRITIS) and 2032 (others). <strong>“2032” does not appear in the guideline.</strong> The 2030–2032 range is G7 Cyber Expert Group wording quoted by BaFin.</p>
+
+<h2 id="bafin">BaFin (financial sector)</h2>
+<p><strong>Aufsichtsmitteilung 11/2026</strong>, 7 December 2026, on ICT risks from quantum computing in financial companies. It applies to entities under DORA and is valid until <strong>31 December 2028</strong>.</p>
+<table>
+<thead><tr><th>By</th><th>Expectation</th></tr></thead>
+<tbody>
+<tr><td>30 Jun 2027</td><td>Management-approved initial roadmap</td></tr>
+<tr><td>End 2027</td><td>Quantum risk integrated into governance and strategy</td></tr>
+<tr><td>End 2028</td><td>Complete cryptographic inventory; provider information</td></tr>
+<tr><td>End 2029</td><td>Quantum risk assessment and detailed migration plan</td></tr>
+<tr><td>End 2030</td><td>Particularly critical systems and long-term sensitive data migrated</td></tr>
+<tr><td>End 2035</td><td>All other systems</td></tr>
+</tbody></table>
+<p>It is not a separate legal act (BaFin describes roadmaps as risk-oriented planning aids without direct statutory deadlines), but it sets supervisory expectations under DORA's ICT-risk rules. BaFin expects practical use of quantum computing “currently” around 2030 and expects institutions to examine hybrid approaches.</p>
+
+<h2 id="others">Others (secondary only)</h2>
+<ul>
+<li><strong>UK NCSC:</strong> milestones in 2028, 2031 and 2035.</li>
+<li><strong>France, ANSSI:</strong> says the AI findings have no immediate practical implications but justify faster migration; sensitive systems by the end of 2030; a post-quantum criterion in product qualification from 2027–2028.</li>
+<li><strong>Australia (ASD):</strong> 2030 is the commonly cited date.</li>
+<li>Not researched: Canada, Japan, Singapore, the Netherlands, BIS, the G7 Cyber Expert Group primary text, ENISA, Europol, the Bundesbank, Fraunhofer AISEC.</li>
+</ul>
+
+<h2 id="conflicts">Conflicts and open points</h2>
+<ul>
+<li>NSA and ONCD statement date: 2 December on the PDF; one search summary said 17 November. This page uses 2 December.</li>
+<li>The joint statement is softer than press framing. The explicit “immediately accelerate” comes from the separate NSA advisory.</li>
+<li>German guideline date: 11 September (PDF), 12 October (BSI site), “Stand August 2026” (imprint).</li>
+<li>Executive order number: one aggregator wrote 14409; the White House page and NIST say 14412.</li>
+<li>NIST's 3 December statement: date varies by source (3 or 4 December).</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026 · <a href="sources.html">Sources &amp; method</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources and method</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html">By technology</a><a href="symmetric.html">Symmetric</a><a href="asymmetric.html">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html">AI results</a><a href="regulators.html">Authorities</a><a href="sources.html" class="on">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html">← Back to the story</a></p>
+  <p class="kicker">Details · Sources &amp; method</p>
+  <h1>Sources and method</h1>
+  <p class="lede">Where the facts come from, how reliable each is, and what could not be checked.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>How this page was made</h2>
+<p>On 13 December 2026, five research passes with a Claude model searched the web and read primary documents where the sites allowed it. Each claim was tagged <span class="tag confirmed">primary</span> (document read), <span class="tag reported">secondary</span> (press, blog or analyst summary) or speculation. The research was time-boxed, and several primary pages (nsa.gov, eprint.iacr.org, Cloudflare Radar, the Global Risk Institute) refused automated access. <strong>Claude is made by Anthropic, a party to several events described here;</strong> treat vendor self-reports accordingly and check the primary sources below.</p>
+</div>
+
+<h2>Primary sources</h2>
+<h3>AI results</h3>
+<ul class="links">
+<li>Anthropic lattice papers, README, Lean code and PDFs: <a href="https://github.com/anthropics/formal-math/tree/main/lattices">github.com/anthropics/formal-math/tree/main/lattices</a></li>
+<li>CIRG independent assessment of the lattice papers (30 Nov): <a href="https://cirg.org/statements/1/">cirg.org/statements/1</a></li>
+<li>Scott Aaronson on the lattice papers: <a href="https://scottaaronson.blog/?p=10405">scottaaronson.blog/?p=10405</a></li>
+<li>Joint statement from Anthropic and OpenAI on recent advances in cryptography (5 Dec): <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">openai.com</a>; one research pass also cites <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news/joint-statement-cryptography</a></li>
+<li>Kaiyi Zhang, elliptic-curve and discrete-logarithm preprints, Lean proofs and experiments (13–16 Dec): <a href="https://github.com/kzoacn/math">github.com/kzoacn/math</a>; “Elliptic Curve Discrete Logarithms in L[1/2] Time” on <a href="https://hexagonmath.org/2612.02490v1">Hexagon</a></li>
+<li>Anthropic Frontier Red Team, “Discovering cryptographic weaknesses with Claude” (28 Jul): <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">anthropic.com/research</a></li>
+<li>RSA-260 (Cognition): <a href="https://cognition.com/blog/factoring-rsa-260">cognition.com/blog/factoring-rsa-260</a></li>
+<li>RSA-896 (Stephen Weis): <a href="https://saweis.net/posts/rsa-896.html">saweis.net/posts/rsa-896.html</a></li>
+<li>Ethereum Foundation BN254 warning (6 Dec): <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">blog.ethereum.org</a></li>
+<li>Ethereum Institutional webinar “The Institutional Path to Post-Quantum and AI Readiness for Ethereum” with Justin Drake (16 Dec): <a href="https://ethereuminstitutional.org/events/webinars/the-institutional-path-to-pqai-readiness-a-live-webinar-on-december-16">event page</a> · <a href="https://www.youtube.com/watch?v=wou8PLzIN0M">recording</a> (programme read; recording not transcribed)</li>
+<li>Vitalik Buterin, “Why 160 bits should be Ethereum's long-term security level” (14 Dec): <a href="https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775">ethereum-magicians.org</a></li>
+<li>Mozilla on the post-quantum transition (3 Dec): <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">blog.mozilla.org</a></li>
+<li>Brown University Q&amp;A with Jeffrey Hoffstein (10 Dec): <a href="https://www.brown.edu/news/2026-12-10/hoffstein-cryptography-cybersecurity-ai">brown.edu</a></li>
+</ul>
+<h3 id="tech">By technology (added 18 Dec)</h3>
+<ul class="links">
+<li>Cross-cutting: <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">industry joint statement on post-quantum migration (2 Dec)</a> · <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html">BSI (15 Dec)</a> · <a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography">UK NCSC blog (16 Dec)</a> · <a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data">NCSC TLS guidance</a></li>
+<li>HTTPS: <a href="https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/">RFC 10024 (hybrid TLS)</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome (3 Dec)</a> · <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge (4 Dec)</a> · <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla (10 Dec)</a> · <a href="https://github.com/apple/apple-root-program/blob/main/policy.md">Apple Root Program Policy 2.1</a> · <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare (3 Dec)</a> · <a href="https://blog.cloudflare.com/pq-your-domain/">Cloudflare (11 Dec)</a> · <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Let's Encrypt (3 Dec)</a> · <a href="https://ctlogs.dev/blog/post-quantum-tls-certificates">ctlogs.dev</a> · <a href="https://www.f5.com/labs/articles/2026-state-of-pqc-on-the-web">F5 Labs</a> · <a href="https://scotthelme.co.uk/top-1-million-analysis-june-2026-the-state-of-crypto/">Scott Helme</a> · <a href="https://support.apple.com/en-us/122756">Apple TLS</a></li>
+<li>VPN: <a href="https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/">IKEv2 ML-KEM draft</a> · <a href="https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts/support-for-quantum-features">Palo Alto</a> · <a href="https://blogs.cisco.com/developer/post-quantum-key-exchange-on-cisco-routers-ipsec-series-part-9">Cisco</a> · <a href="https://developers.cloudflare.com/changelog/post/2026-04-30-ipsec-post-quantum-third-party/">Cloudflare IPsec interop</a> · <a href="https://strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html">strongSwan 6.0</a> · <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">Donenfeld on WireGuard (2 Dec)</a> · <a href="https://tailscale.com/changelog">Tailscale changelog</a></li>
+<li>SSH: <a href="https://www.openssh.org/releasenotes.html">OpenSSH release notes</a> · <a href="https://www.openssh.org/pq.html">OpenSSH post-quantum page</a> · <a href="https://github.com/openssh/openssh-portable/commits">openssh-portable commits (3–10 Dec)</a></li>
+<li>Email: <a href="https://arxiv.org/abs/2612.10319">arXiv 2612.10319 (mail-server TLS)</a> · <a href="https://stalw.art/blog/post-quantum-transition/">Stalwart</a> · <a href="https://datatracker.ietf.org/doc/rfc9980/">RFC 9980 (OpenPGP)</a> · <a href="https://proton.me/blog/introducing-post-quantum-encryption">Proton</a></li>
+<li>Messengers: <a href="https://signal.org/docs/specifications/pqxdh/">Signal PQXDH spec</a> · <a href="https://signal.org/blog/spqr/">Signal SPQR</a> · <a href="https://security.apple.com/blog/imessage-pq3/">Apple PQ3</a> · <a href="https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you">EFF (3 Dec)</a> · <a href="https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/">WABetaInfo (9 Dec)</a> · <a href="https://microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts">Microsoft (30 Jun)</a></li>
+<li>Bitcoin: <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">developers' joint statement (3 Dec)</a> · <a href="https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588">Ruffing, “Why Bitcoin needs to move off secp256k1 quickly” (12 Dec)</a> · <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789">Wuille, Waystone proposal (17 Dec)</a> · <a href="https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/">Glassnode, exposed supply (May)</a></li>
+<li>Ethereum: <a href="https://blog.ethereum.org/en/2026/12/06/bn254-security-warning">BN254 warning (6 Dec)</a> · <a href="https://eips.ethereum.org/EIPS/eip-8560">EIP-8560, attester slashing pause (confirmed 22 Dec)</a> · <a href="https://pq.ethereum.org/updates/">Foundation post-quantum updates (Buterin and fork timing, 28 Dec)</a> · <a href="https://blog.ethereum.org/en/2026/12/08/pqai-2">PQAI #2, Hegotá in Q1 2027 (8 Dec)</a> · <a href="https://blog.ethereum.org/en/2026/11/23/pqai-0">PQAI #0 (23 Nov)</a> · <a href="https://www.youtube.com/watch?v=wou8PLzIN0M">Drake webinar recording (16 Dec)</a></li>
+<li>Other chains: <a href="https://forum.zcashcommunity.com/t/nu8-and-bonsai-a-zec-holders-migration-guide/60273">Zcash NU8 migration guide</a> · <a href="https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era">Anza, Solana's post-quantum path</a></li>
+<li>Payments: <a href="https://www.emvco.com/knowledge-hub/quantum-computing-and-emv-chip-whats-the-threat/">EMVCo</a> · <a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html">Visa (4 Dec)</a> · <a href="https://blog.pcisecuritystandards.org/pci-ssc-issues-statement-on-acceptable-cryptography">PCI SSC (8 Dec)</a></li>
+<li>Passkeys: <a href="https://fidoalliance.org/why-passkeys-remain-essential-as-cryptography-evolves/">FIDO Alliance (14 Dec)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9964.html">RFC 9964</a></li>
+<li>Software updates: <a href="https://blog.google/security/post-quantum-security-on-android/">Android (10 Dec)</a></li>
+<li>Passports and EU wallet: <a href="https://id4africa.com/2026/files/PS3-S2-1-ICAO-FINAL.pdf">ICAO (May 2026)</a> · <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/issues/771">EUDI ARF issue 771</a> · <a href="https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en">ENISA Agreed Cryptographic Mechanisms</a></li>
+<li>Stored data: <a href="https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms">Google Cloud KMS</a></li>
+</ul>
+<h3>Authorities</h3>
+<ul class="links">
+<li>NIST IR 8547 final: <a href="https://csrc.nist.gov/pubs/ir/8547/final">csrc.nist.gov/pubs/ir/8547/final</a> and <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">PDF</a>; NIST news release: <a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">nist.gov</a></li>
+<li>NIST statement on recent research (3 Dec): <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">nist.gov/pqc/nist-statement…</a></li>
+<li>Executive Order 14412: <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">whitehouse.gov</a>; <a href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks">Federal Register</a></li>
+<li>OMB M-26-15: <a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf">PDF</a></li>
+<li>ONCD, NSA and CISA joint statement (2 Dec): <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">PDF</a></li>
+<li>German national guideline (BMDS, BMI, BSI): <a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Leitlinie-Umstellung-PQC.pdf?__blob=publicationFile&amp;v=3">PDF</a>; <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261012_Leitlinie-PQC.html">BSI press release (12 Oct)</a></li>
+<li>BaFin Aufsichtsmitteilung 11/2026: <a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_11_2026_ikt-risiken_aus_quantencomputing_in_finanzunternehmen_ba.html">bafin.de</a></li>
+<li>Google, cryptography migration timeline (25 Mar 2026): <a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/">blog.google</a></li>
+<li>IBM, large-scale fault-tolerant roadmap: <a href="https://www.ibm.com/quantum/blog/large-scale-ftqc">ibm.com/quantum</a></li>
+</ul>
+<h3>Quantum resource estimates (abstract pages read)</h3>
+<ul class="links">
+<li>Gidney &amp; Ekerå 2019: <a href="https://arxiv.org/abs/1905.09749">arXiv:1905.09749</a> · Litinski 2023: <a href="https://arxiv.org/abs/2306.08585">arXiv:2306.08585</a> · Gidney 2025: <a href="https://arxiv.org/abs/2505.15917">arXiv:2505.15917</a></li>
+<li>Webster et al. 2026 (“Pinnacle”): <a href="https://arxiv.org/abs/2602.11457">arXiv:2602.11457</a> · Babbush et al. 2026 (Google): <a href="https://arxiv.org/abs/2603.28846">arXiv:2603.28846</a> · Cain, Preskill et al. 2026: <a href="https://arxiv.org/abs/2603.28627">arXiv:2603.28627</a> · Pappalardo et al. 2026 (Alice &amp; Bob): <a href="https://arxiv.org/abs/2610.37839">arXiv:2610.37839</a></li>
+<li>RSA-250 factoring: <a href="https://arxiv.org/abs/2006.06197">arXiv:2006.06197</a></li>
+</ul>
+
+<h2>Secondary sources</h2>
+<ul class="links">
+<li>Reactions to the elliptic-curve preprint (Ruffing, Corallo, Dai, Mumtaz), 16 Dec: <a href="https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792">The Block</a></li>
+<li>New York Times report on elliptic curves (8 Dec), relayed by <a href="https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report">Decrypt</a> and <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">the Inquirer</a></li>
+<li>Reuters on NSA limits, via <a href="https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html">CNBC</a></li>
+<li>Commentary: <a href="https://words.filippo.io/nsa-advisory/">Filippo Valsorda</a> · <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Bruce Schneier</a> · <a href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/">Neil Madden</a> · <a href="https://gizmodo.com/here-are-the-best-guesses-about-the-undisclosed-encryption-flaws-found-by-anthropic-and-openai-2000849470">Gizmodo roundup</a></li>
+<li>NSA advisory coverage: <a href="https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/">The Quantum Insider</a> · <a href="https://www.cryptonext-security.com/en/blog/elliptic-curves-and-ai-agencies-call-for-a-faster-post-quantum-transition/">CryptoNext</a></li>
+<li>Lattice coverage: <a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/">Quantum Computing Report</a> · <a href="https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/">CyberScoop</a> · <a href="https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory">Decrypt</a></li>
+<li>By technology: Swift and ECB via <a href="https://www.euronews.com/2026/12/07/bitcoin-and-banks-face-ai-encryption-threat-which-assets-are-most-at-risk">Euronews</a> and Swift search snippets · EU wallet and Estonia via <a href="https://www.biometricupdate.com/202612/ai-cryptography-warnings-test-europes-digital-identity-wallet-plans">BiometricUpdate</a> · passkey products via <a href="https://www.corbado.com/blog/are-passkeys-quantum-safe">Corbado</a> (vendor) · Linux ML-DSA via Phoronix</li>
+<li>Bitcoin: <a href="https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244">Corallo (The Block, 10 Dec)</a> · <a href="https://cryptoslate.com/binance-plans-to-move-crypto-to-new-wallets-heres-what-customers-will-see/">Binance wallet move (CryptoSlate)</a> · <a href="https://bitcoinmagazine.com/news/bitcoin-security-consortium-valsorda">Bitcoin Security Consortium (Bitcoin Magazine)</a> · <a href="https://bitcoinyears.com/quantum/">exposed-supply tracker</a></li>
+<li>Ethereum exposure and Drake: <a href="https://www.eweek.com/news/ethereum-quantum-exposed-public-keys-42-million-ether/">eWeek, 42M ETH exposed</a> · <a href="https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926">The Block on Drake (17 Dec)</a> · <a href="https://protos.com/tornado-cash-users-withdraw-39m-of-eth-since-bn256-cryptography-warning-1/">Tornado Cash withdrawals (Protos)</a></li>
+<li>Ethereum: <a href="https://theregister.com/security/2026/12/07/ethereum-foundation-flags-bn254-as-insecure-and-urges-tornado-cash-withdrawals/5314941">The Register</a> · Buterin on BLS12-381 (6 Dec): <a href="https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816">The Block</a> · Drake's webinar remarks (16 Dec): <a href="https://news.bitcoin.com/featured/ethereums-justin-drake-warns-much-more-devastating-cryptographic-attack/">Bitcoin.com</a></li>
+<li>Bitcoin, Hashstone (19 Dec): <a href="https://cryptobriefing.com/hashstone-bitcoin-soft-fork-quantum-backup/">Crypto Briefing</a> · <a href="https://forklog.com/en/bitcoin-developer-proposes-new-quantum-resistant-plan/">ForkLog</a></li>
+<li>Alice &amp; Bob, “Shor Cuts” (18 Dec), company release via <a href="https://thequantuminsider.com/2026/12/18/alice-bob-reduces-logical-qubits-rsa-2048-factoring/">The Quantum Insider</a></li>
+<li>Sweden, IMY 2030 call (18 Dec): <a href="https://ppc.land/steal-it-now-read-it-later-sweden-wants-stronger-encryption-by-2030/">PPC Land</a> · <a href="https://www.securityworldmarket.com/se/Nyheter/Foretagsnyheter/imy-verksamheter-behover-paskynda-overgangen-till-kvantsakra-losningar">Security World Market</a></li>
+<li>South Korea, FSC plan (28 Dec): <a href="https://theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910">The Block</a></li>
+<li>Chrome P-256 distrust: <a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">The Hacker News</a></li>
+<li>Analysis: <a href="https://postquantum.com/post-quantum/is-p256-broken/">postquantum.com, “Is P-256 broken?”</a> · <a href="https://postquantum.com/security-pqc/nist-ir-8547-final/">NIST IR 8547 final</a> · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-structured-lattice-monoculture-pqc-2026120/">Cloud Security Alliance note</a></li>
+<li>Expert survey: <a href="https://postquantum.com/security-pqc/quantum-threat-timeline-report-2025/">Quantum Threat Timeline Report 2025</a> (summary); original at the <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Global Risk Institute</a></li>
+<li>Q-day estimates summary: <a href="https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/">The Quantum Insider</a> · Aaronson on Pinnacle: <a href="https://scottaaronson.blog/?p=9564">scottaaronson.blog/?p=9564</a></li>
+</ul>
+
+<h2>What was not verified</h2>
+<ul>
+<li>The four lattice PDFs; the NSA, CISA and ANSSI originals; the NYT and FT originals; the EU roadmap text.</li>
+<li>Key-size tables (taken from the standards as published, not re-fetched); Rainbow, SIKE, KyberSlash and the pre-2026 deployment facts (background knowledge).</li>
+<li>Hardware milestones from vendor releases (IBM Condor, QuEra, Quantinuum) are secondary.</li>
+<li>Anything after 13 December 2026, except the elliptic-curve preprint (16 December) and the Ethereum items (6–16 December, added 18 December).</li>
+<li>By technology: Microsoft's own Windows root-store notice (the 23 February 2027 date is taken from Cloudflare and BSI); whether Signal now enforces its ML-KEM ratchet; WhatsApp's rollout (rests on Meta's email to the EFF); EMVCo's members-only 2026 paper; Swift's pages (blocked); which passports use Brainpool or NIST curves.</li>
+<li>Bitcoin and Ethereum: the Binance announcement, the Bitcoin Security Consortium post and the arXiv study of exposed Ether were not read at the source; the exposed-coin counts are estimates that differ by method.</li>
+<li>Justin Drake's exact words in the 16 December webinar: the recording was not transcribed; his remarks are taken from press reports.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026</p></div></footer>
+</body>
+</html>

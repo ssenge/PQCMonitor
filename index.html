@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is today's encryption still safe? Quantum, AI and post-quantum cryptography, status December 2026</title>
+  <meta name="description" content="Yes, still safe today, with one open question about elliptic curves. Status of symmetric, asymmetric and post-quantum cryptography after the 2026 quantum and AI results, and the 2030 migration deadline. Updated 29 December 2026.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Chapters">
+  <a class="brand" href="#top"><b>&gt;</b> Crypto status</a>
+  <div class="nav-links">
+    <a href="#status">Status</a>
+    <a href="#tech">By technology</a>
+    <a href="#where">Where it matters</a>
+    <a href="#deadline">Deadline 2030</a>
+    <a href="#ai">AI</a>
+    <a href="#myths">Myth or fact</a>
+    <a href="#clients">By industry</a>
+    <a href="#todo">What to do</a>
+    <a href="d/index.html">Details</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="head">
+  <img class="bg" src="img/hero2.jpg" alt="">
+  <div class="wrap">
+    <div class="copy" style="max-width:620px">
+      <p class="kicker rv">Quantum computers · AI · Encryption</p>
+      <h1 class="rv d1" style="font-size:clamp(40px,6.4vw,80px)">Is today's encryption still safe?</h1>
+      <div class="answer rv d2" role="note" aria-label="Short answer">
+        <div class="yes">Yes, still safe today.</div>
+        <div class="but">One open question: elliptic curves.</div>
+      </div>
+      <div class="forces rv d3">
+        <div class="force"><img src="img/quantum.jpg" alt=""><div><b>Quantum computers</b><span>Can't break it yet. The machines needed are getting smaller on paper.</span></div></div>
+        <div class="force"><img src="img/ai.jpg" alt=""><div><b>AI</b><span>Found new attacks in 2026. Two claims against today's crypto are undisclosed.</span></div></div>
+      </div>
+      <p class="updated rv d3"><span class="dot" aria-hidden="true"></span><span><strong style="color:#fff">Status: 13 December 2026, updated 29 December: Ethereum pauses slashing to guard against weaker curves, new Bitcoin proposals, Sweden and South Korea set dates.</strong> This page is kept up to date as the story develops.</span></p>
+    </div>
+  </div>
+</header>
+
+<!-- 1. STATUS -->
+<section id="status" class="body">
+  <div class="wrap">
+    <span class="chapter-num rv">01 · STATUS</span>
+    <h2 class="big-h rv">No widely used standard has been publicly broken.</h2>
+    <p class="sub-h rv d1">But the safety margin of RSA and elliptic curves is shrinking, from quantum computers and from AI.</p>
+
+    <table class="matrix m5 rv">
+      <thead><tr><th scope="col">Family</th><th scope="col">Today's computers</th><th scope="col" class="qnow">Current quantum computers</th><th scope="col">Future quantum computers</th><th scope="col">AI results 2026</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-h="Family"><b><a href="d/symmetric.html">Symmetric</a></b><span class="eg">AES, SHA-2/3</span></td>
+          <td data-h="Today's computers"><span class="pill ok">Safe</span></td>
+          <td data-h="Current quantum computers"><span class="pill ok">Safe</span></td>
+          <td data-h="Future quantum computers"><span class="pill ok">Safe with AES-256</span></td>
+          <td data-h="AI results 2026"><span class="pill ok">No impact</span></td>
+        </tr>
+        <tr>
+          <td data-h="Family"><b><a href="d/asymmetric.html">RSA</a></b><span class="eg">and Diffie-Hellman</span></td>
+          <td data-h="Today's computers"><span class="pill ok">Safe</span></td>
+          <td data-h="Current quantum computers"><span class="pill ok">Safe</span><br><span class="eg">far too small</span></td>
+          <td data-h="Future quantum computers"><span class="pill bad">Breakable</span></td>
+          <td data-h="AI results 2026"><span class="pill ok">No break known</span></td>
+        </tr>
+        <tr>
+          <td data-h="Family"><b><a href="d/asymmetric.html">Elliptic curves</a></b><span class="eg">ECDH, ECDSA, Ed25519</span></td>
+          <td data-h="Today's computers"><span class="pill warn">Unclear</span><br><span class="eg">weakness reported</span></td>
+          <td data-h="Current quantum computers"><span class="pill ok">Safe</span><br><span class="eg">far too small</span></td>
+          <td data-h="Future quantum computers"><span class="pill bad">Breakable</span></td>
+          <td data-h="AI results 2026"><span class="pill warn">Weakness reported</span></td>
+        </tr>
+        <tr>
+          <td data-h="Family"><b><a href="d/pqc.html">Post-quantum</a></b><span class="eg">ML-KEM, ML-DSA</span></td>
+          <td data-h="Today's computers"><span class="pill ok">Safe</span></td>
+          <td data-h="Current quantum computers"><span class="pill ok">Safe</span></td>
+          <td data-h="Future quantum computers"><span class="pill ok">Designed to resist</span></td>
+          <td data-h="AI results 2026"><span class="pill warn">Theory only</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="footnote rv">“Unclear”: Anthropic and OpenAI report an undisclosed weakness; press says elliptic curves, nobody has confirmed which. One niche curve (BN254, used in blockchain privacy tools) was declared insecure on 6 Dec. On 15–16 Dec a researcher published a largely AI-generated classical algorithm for all elliptic curves; it is theory only and slower than existing attacks at real key sizes. On 16 Dec the Ethereum Foundation said a team of seven found a stronger, unpublished attack on elliptic curves; no curve or details yet. <a href="d/ai.html#ecc">Details →</a></p>
+  </div>
+</section>
+
+<!-- 2. BY TECHNOLOGY -->
+<section id="tech" class="body alt">
+  <div class="wrap">
+    <span class="chapter-num rv">02 · BY TECHNOLOGY</span>
+    <h2 class="big-h rv">Is it broken? None of these is.</h2>
+    <p class="sub-h rv d1">What differs is how far each has moved to post-quantum, and what an elliptic-curve weakness would expose: recorded traffic, or the ability to impersonate.</p>
+    <div class="tq-grid">
+      <a class="tq-card rv" href="d/tech.html#https"><span class="tq-q">Is HTTPS broken?</span><span class="tq-a">No.</span><span class="tq-r">Most browser traffic is already post-quantum encrypted. Certificates follow from 2027.</span><span class="pill ok">Post-quantum: mostly</span></a>
+      <a class="tq-card rv" href="d/tech.html#vpn"><span class="tq-q">Are VPNs broken?</span><span class="tq-a">No.</span><span class="tq-r">But most tunnels are still classical. Post-quantum options exist, switched off by default.</span><span class="pill warn">Post-quantum: optional</span></a>
+      <a class="tq-card rv" href="d/tech.html#ssh"><span class="tq-q">Is SSH broken?</span><span class="tq-a">No.</span><span class="tq-r">Post-quantum key exchange is the OpenSSH default. Login keys still need to move.</span><span class="pill ok">Post-quantum: by default</span></a>
+      <a class="tq-card rv" href="d/tech.html#email"><span class="tq-q">Is encrypted email broken?</span><span class="tq-a">No.</span><span class="tq-r">But it is barely post-quantum, and stored mail can be read later if the maths falls.</span><span class="pill bad">Post-quantum: hardly</span></a>
+      <a class="tq-card rv" href="d/tech.html#messaging"><span class="tq-q">Are Signal, iMessage, WhatsApp broken?</span><span class="tq-a">No.</span><span class="tq-r">Signal and iMessage messages are post-quantum protected. WhatsApp is still elliptic-curve only.</span><span class="pill warn">Post-quantum: 2 of 3</span></a>
+      <a class="tq-card rv" href="d/tech.html#bitcoin"><span class="tq-q">Is Bitcoin broken?</span><span class="tq-a">No.</span><span class="tq-r">No public attack on its curve, but no post-quantum option yet. Proposals due January 2027.</span><span class="pill bad">Post-quantum: not yet</span></a>
+      <a class="tq-card rv" href="d/tech.html#ethereum"><span class="tq-q">Is Ethereum broken?</span><span class="tq-a">No.</span><span class="tq-r">Base layer safe. One app curve (BN254) is insecure; an unpublished attack is claimed.</span><span class="pill warn">Post-quantum: planned 2027</span></a>
+      <a class="tq-card rv" href="d/tech.html#payments"><span class="tq-q">Are card payments broken?</span><span class="tq-a">No.</span><span class="tq-r">Card authorisation uses symmetric keys. Banks must swap some certificates before March 2027.</span><span class="pill ok">Mostly symmetric</span></a>
+      <a class="tq-card rv" href="d/tech.html#passkeys"><span class="tq-q">Are passkeys broken?</span><span class="tq-a">No.</span><span class="tq-r">Keep using them. They rely on P-256 and the post-quantum move has just started.</span><span class="pill warn">Post-quantum: starting</span></a>
+      <a class="tq-card rv" href="d/tech.html#signing"><span class="tq-q">Can software updates be faked?</span><span class="tq-a">No.</span><span class="tq-r">Most signing is RSA, which the elliptic-curve news does not target. Android has begun dual signing.</span><span class="pill warn">Post-quantum: starting</span></a>
+      <a class="tq-card rv" href="d/tech.html#identity"><span class="tq-q">Are passports and the EU wallet at risk?</span><span class="tq-a">Not broken.</span><span class="tq-r">But slowest to fix: ten-year passports, and the EU wallet starts on P-256.</span><span class="pill bad">Post-quantum: not yet</span></a>
+      <a class="tq-card rv" href="d/tech.html#storage"><span class="tq-q">Is my encrypted data at rest broken?</span><span class="tq-a">No.</span><span class="tq-r">Disks and cloud storage use AES, which is not affected.</span><span class="pill ok">AES: safe</span></a>
+    </div>
+    <p class="tq-note rv">Germany's BSI (15 Dec): consumers do not need to act for now; companies and vendors should. <a href="d/tech.html">What each one uses, what changed in December, what to do →</a></p>
+  </div>
+</section>
+
+<!-- 3. WHERE IT MATTERS -->
+<section id="where" class="body">
+  <div class="wrap">
+    <span class="chapter-num rv">03 · WHERE IT MATTERS</span>
+    <h2 class="big-h rv">Every secure connection does three jobs. Two need new locks.</h2>
+
+    <div class="jobs rv" role="table" aria-label="Which family does which job, today and after migration">
+      <div class="hd" role="columnheader">Job</div><div class="hd" role="columnheader">Done today by</div><div class="hd" role="columnheader">Done tomorrow by</div>
+
+      <div class="job" role="cell"><span class="num">1</span><div><b>Agree on a secret key</b><span>so both sides can talk privately</span></div></div>
+      <div class="fam" role="cell" data-h="Today"><img src="img/asymmetric.jpg" alt=""><div><b>Asymmetric</b><small>RSA, elliptic curves</small><span class="pill bad">Quantum-vulnerable</span></div></div>
+      <div class="fam" role="cell" data-h="Tomorrow"><img src="img/pqc.jpg" alt=""><div><b>Post-quantum</b><small>ML-KEM</small><span class="pill warn">Migrate now</span></div></div>
+
+      <div class="job" role="cell"><span class="num">2</span><div><b>Prove who you are</b><span>certificates and signatures</span></div></div>
+      <div class="fam" role="cell" data-h="Today"><img src="img/asymmetric.jpg" alt=""><div><b>Asymmetric</b><small>RSA, ECDSA</small><span class="pill bad">Quantum-vulnerable</span></div></div>
+      <div class="fam" role="cell" data-h="Tomorrow"><img src="img/pqc.jpg" alt=""><div><b>Post-quantum</b><small>ML-DSA</small><span class="pill warn">Migrate now</span></div></div>
+
+      <div class="job" role="cell"><span class="num">3</span><div><b>Encrypt the data</b><span>the actual content</span></div></div>
+      <div class="fam" role="cell" data-h="Today"><img src="img/symmetric.jpg" alt=""><div><b>Symmetric</b><small>AES-256</small><span class="pill ok">Safe</span></div></div>
+      <div class="fam" role="cell" data-h="Tomorrow"><div><b class="same">No change needed</b><small>keep AES-256</small></div></div>
+    </div>
+    <p class="footnote rv">Migration is about jobs 1 and 2: the handshake, not the data encryption. <a href="d/pqc.html">How post-quantum works →</a></p>
+  </div>
+</section>
+
+<!-- 4. DEADLINE -->
+<section id="deadline">
+  <header class="head short">
+    <img class="bg" src="img/time.jpg" alt="">
+    <div class="wrap"><div class="copy">
+      <span class="chapter-num rv">04 · THE DEADLINE</span>
+      <h2 class="rv d1" style="font-size:clamp(48px,8vw,104px);letter-spacing:-.035em;margin-bottom:8px">Latest by 2030.</h2>
+      <p class="lede rv d2">Start now, as the NSA urges. High-risk systems must run on post-quantum cryptography by the end of 2030 at the latest, in Europe and the US. Everything else by 2035.</p>
+    </div></div>
+  </header>
+  <div class="body">
+    <div class="wrap">
+      <div class="dl">
+        <div class="rv"><div class="yr">2030</div><div class="who">European Union</div><p>High-risk systems migrated. Germany (BSI) adopts the same date.</p><span class="src">EU roadmap 2025 · BSI guideline 2026</span></div>
+        <div class="rv d1"><div class="yr now">Now</div><div class="who">NSA (US)</div><p>“Immediately accelerate” the move to post-quantum.</p><span class="src">NSA advisory, Dec 2026 (secondary)</span></div>
+        <div class="rv d2"><div class="yr">2030</div><div class="who">NIST (US standards)</div><p>RSA and elliptic curves deprecated. Disallowed after 2035.</p><span class="src">NIST IR 8547, Oct 2026</span></div>
+        <div class="rv d3"><div class="yr">2030</div><div class="who">BaFin (DE finance)</div><p>Critical systems migrated. Board-approved roadmap by mid-2027.</p><span class="src">Aufsichtsmitteilung 11/2026</span></div>
+      </div>
+      <div class="bar2035 rv"><b>2035</b><span>Everything else, for the EU, Germany, NIST and the US federal government.</span></div>
+
+      <div class="why">
+        <div class="rv"><i aria-hidden="true">⏳</i><div><b>Harvest now, decrypt later</b>Data recorded today can be decrypted once a quantum computer exists.</div></div>
+        <div class="rv d1"><i aria-hidden="true">🏗️</i><div><b>Migration takes years</b>Inventories, vendors, certificates and devices all have to move.</div></div>
+      </div>
+      <div class="more rv">
+        <a class="btn" href="d/regulators.html">All dates and the full timeline →</a>
+        <a class="btn" href="d/asymmetric.html#estimates">How close are quantum computers? →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AI -->
+<section id="ai">
+  <header class="head short">
+    <img class="bg" src="img/ai.jpg" alt="">
+    <div class="wrap"><div class="copy">
+      <span class="chapter-num rv">05 · AI</span>
+      <h2 class="rv d1">AI now finds real attacks. Two stories, often confused.</h2>
+    </div></div>
+  </header>
+  <div class="body alt">
+    <div class="wrap">
+      <div class="ai2">
+        <article class="story rv">
+          <span class="tag confirmed">Published</span>
+          <h3>Lattice papers <span class="muted" style="font-weight:400">· 30 Nov</span></h3>
+          <dl>
+            <dt>Targets</dt><dd>Post-quantum maths</dd>
+            <dt>Practical?</dt><dd><strong>No.</strong> Theory only (“galactic” cost)</dd>
+            <dt>Meaning</dt><dd>No practical impact on the standards</dd>
+          </dl>
+        </article>
+        <article class="story rv d1">
+          <span class="tag reported">Undisclosed</span>
+          <h3>Joint statement <span class="muted" style="font-weight:400">· 5 Dec</span></h3>
+          <dl>
+            <dt>Targets</dt><dd>Today's internet crypto, reportedly <strong>elliptic curves</strong></dd>
+            <dt>Practical?</dt><dd><strong>Unknown.</strong> “No immediate threat” (labs, US agencies)</dd>
+            <dt>Meaning</dt><dd>A reason to migrate sooner</dd>
+          </dl>
+        </article>
+        <article class="story rv d2">
+          <span class="tag reported">Preprint</span>
+          <h3>Public curve attack <span class="muted" style="font-weight:400">· 16 Dec</span></h3>
+          <dl>
+            <dt>Targets</dt><dd><strong>Elliptic curves</strong>, all of them, in theory</dd>
+            <dt>Practical?</dt><dd><strong>No.</strong> Slower than today's attacks at real key sizes</dd>
+            <dt>Meaning</dt><dd>If it holds, the maths under elliptic curves is weaker than thought</dd>
+          </dl>
+        </article>
+      </div>
+      <div class="unknowns rv"><span>Still unknown:</span><span class="q">Which curve?</span><span class="q">How costly?</span><span class="q">RSA affected?</span><span class="q">Who could use it?</span></div>
+      <div class="more rv"><a class="btn" href="d/ai.html">Timeline, papers and evidence →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MYTHS -->
+<section id="myths" class="body">
+  <div class="wrap">
+    <span class="chapter-num rv">06 · MYTH OR FACT</span>
+    <h2 class="big-h rv">What you may have heard.</h2>
+    <ul class="mlist">
+      <li class="rv"><span class="tag myth">Myth</span><q>AI has broken RSA.</q><span class="r">AI helped set an 896-bit record. Real keys are 2048-bit and up.</span></li>
+      <li class="rv"><span class="tag myth">Myth</span><q>Quantum computers break encryption today.</q><span class="r">Only tiny numbers (like 21) have been factored with Shor's algorithm.</span></li>
+      <li class="rv"><span class="tag myth">Myth</span><q>Post-quantum crypto has been broken.</q><span class="r">The lattice attack is theory, far from practical.</span></li>
+      <li class="rv"><span class="tag open">Open</span><q>Elliptic curves are broken.</q><span class="r">Reported, not confirmed. Treat as a serious signal.</span></li>
+      <li class="rv"><span class="tag myth">Myth</span><q>AI has just broken Bitcoin's curve.</q><span class="r">The new AI-written algorithm is theory. First estimates: it only beats known attacks on curves of 20,000+ bits; Bitcoin uses 256.</span></li>
+      <li class="rv"><span class="tag myth">Risky</span><q>Quantum is decades away. No hurry.</q><span class="r">Data stolen now can be read later. Deadlines start in 2030.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. INDUSTRIES -->
+<section id="clients" class="body alt">
+  <div class="wrap">
+    <span class="chapter-num rv">07 · BY INDUSTRY</span>
+    <h2 class="big-h rv">Is your organisation already preparing for post-quantum cryptography?</h2>
+    <p class="lede rv" style="max-width:760px">Every organisation with sensitive data has to migrate, and the clock runs to 2030. Four questions to start with, then what it means in each industry.</p>
+
+    <div class="client-q">
+      <div class="rv">Do you know where you use cryptography?<small>A crypto inventory is step one: systems, vendors, devices, certificates.</small></div>
+      <div class="rv d1">Which data must stay secret beyond 2030?<small>It is exposed today: attackers store encrypted data now to read it later.</small></div>
+      <div class="rv d2">Are your vendors quantum-safe?<small>Much of the migration comes with updates. Ask suppliers for their roadmap.</small></div>
+      <div class="rv d3">Who owns the migration?<small>It touches IT, security, procurement and products. It needs a plan and a budget.</small></div>
+    </div>
+
+    <h3 class="rv" style="margin:44px 0 0;font-size:clamp(22px,2.4vw,30px);color:#fff">Why it matters, by industry.</h3>
+    <div class="tabs rv" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Industry">
+        <button type="button" role="tab" id="t-fs" aria-controls="p-fs">Financial services</button>
+        <button type="button" role="tab" id="t-tel" aria-controls="p-tel">Telecom</button>
+        <button type="button" role="tab" id="t-def" aria-controls="p-def">Public sector &amp; defence</button>
+        <button type="button" role="tab" id="t-ls" aria-controls="p-ls">Life sciences &amp; health</button>
+        <button type="button" role="tab" id="t-auto" aria-controls="p-auto">Automotive &amp; manufacturing</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-fs" aria-labelledby="t-fs">
+        <div class="ind">
+          <div><span class="k">What is at risk</span><ul><li><b>Customer and transaction data</b> that must stay confidential for years</li><li><b>Payment and interbank links,</b> online banking, signed contracts</li></ul></div>
+          <div><span class="k">Where to start</span><ul><li><b>Inventory</b> of TLS, VPNs, HSMs and certificates</li><li><b>Hybrid encryption</b> on external links first</li><li><b>Vendor roadmaps</b> for core banking and payment systems</li></ul></div>
+          <div><span class="k">What drives it</span><ul><li><b>EU roadmap:</b> high-risk systems by 2030</li><li><b>DORA:</b> keep cryptography up to date with new threats</li></ul></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-tel" aria-labelledby="t-tel">
+        <div class="ind">
+          <div><span class="k">What is at risk</span><ul><li><b>Backbone and customer traffic</b> crossing the network</li><li><b>SIM cards and devices</b> that stay in use for years</li></ul></div>
+          <div><span class="k">Where to start</span><ul><li><b>Inventory</b> of core, transport and management encryption</li><li><b>Network equipment</b> roadmaps with vendors</li><li><b>Quantum-safe services</b> as a new product for business customers</li></ul></div>
+          <div><span class="k">What drives it</span><ul><li><b>Critical infrastructure:</b> first in line for 2030</li><li><b>Industry guidance:</b> GSMA post-quantum work</li></ul></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-def" aria-labelledby="t-def">
+        <div class="ind">
+          <div><span class="k">What is at risk</span><ul><li><b>Classified and citizen data</b> that must stay secret for decades</li><li><b>Government networks,</b> ID documents, e-government services</li></ul></div>
+          <div><span class="k">Where to start</span><ul><li><b>Inventory</b> across agencies and suppliers</li><li><b>Procurement rules:</b> buy only quantum-safe products</li><li><b>Long-lived secrets first</b></li></ul></div>
+          <div><span class="k">What drives it</span><ul><li><b>EU roadmap:</b> start by 2026, high-risk by 2030</li><li><b>National guidance:</b> BSI in Germany, NSA CNSA 2.0 in the US</li></ul></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-ls" aria-labelledby="t-ls">
+        <div class="ind">
+          <div><span class="k">What is at risk</span><ul><li><b>Patient and genomic data,</b> sensitive for a lifetime</li><li><b>Research and trial data,</b> valuable intellectual property</li><li><b>Medical devices</b> in use for 10 years or more</li></ul></div>
+          <div><span class="k">Where to start</span><ul><li><b>Inventory</b> of data archives and research platforms</li><li><b>Device firmware signing</b> with post-quantum signatures</li><li><b>Vendor roadmaps</b> for clinical systems</li></ul></div>
+          <div><span class="k">What drives it</span><ul><li><b>Data protection:</b> health data needs state-of-the-art security</li><li><b>Long device lifetimes</b> mean deciding now</li></ul></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-auto" aria-labelledby="t-auto">
+        <div class="ind">
+          <div><span class="k">What is at risk</span><ul><li><b>Vehicles sold today</b> are on the road beyond 2040</li><li><b>Over-the-air updates</b> and secure boot rely on signatures</li><li><b>Factories and machines</b> with long lifetimes</li></ul></div>
+          <div><span class="k">Where to start</span><ul><li><b>Post-quantum signatures</b> for firmware and updates</li><li><b>Hardware with room to switch</b> algorithms later</li><li><b>Supplier requirements</b> along the chain</li></ul></div>
+          <div><span class="k">What drives it</span><ul><li><b>Vehicle cyber rules:</b> UNECE R155 for type approval</li><li><b>EU Cyber Resilience Act</b> for connected products</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 8. WHAT TO DO -->
+<section id="todo">
+  <header class="head short">
+    <img class="bg" src="img/action.jpg" alt="">
+    <div class="wrap"><div class="copy">
+      <span class="chapter-num rv">08 · WHAT TO DO</span>
+      <h2 class="rv d1">Don't panic. Start now.</h2>
+      <p class="lede rv d2">Nothing needs to be switched off today. But a migration of this size takes years.</p>
+    </div></div>
+  </header>
+  <div class="body">
+    <div class="wrap">
+      <div class="steps s3">
+        <div class="rv"><b>Know your crypto</b><p>Find where RSA and elliptic curves are used: systems, vendors, devices.</p></div>
+        <div class="rv d1"><b>Protect long-lived data first</b><p>Secrets that must hold beyond 2030 are already exposed.</p></div>
+        <div class="rv d2"><b>Go hybrid, stay agile</b><p>Combine classical and post-quantum. Make algorithms swappable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#fff">Status as of 13 December 2026, updated 29 December 2026. Kept up to date.</strong></p>
+    <p><a href="d/index.html">Details &amp; sources</a> · <a href="d/sources.html">Sources &amp; method</a></p>
+  </div>
+</footer>
+<script src="story.js"></script>
+</body>
+</html>

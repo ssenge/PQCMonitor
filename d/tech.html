@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is HTTPS, Bitcoin or WhatsApp broken? Technology by technology, December 2026</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html"><b>&gt;</b> Crypto status</a><div class="nav-links"><a href="index.html">All details</a><a href="tech.html" class="on">By technology</a><a href="symmetric.html">Symmetric</a><a href="asymmetric.html">RSA &amp; ECC</a><a href="pqc.html">Post-quantum</a><a href="ai.html">AI results</a><a href="regulators.html">Authorities</a><a href="sources.html">Sources</a></div></nav>
+<header class="dhead"><div class="wrap" style="max-width:900px">
+  <p class="crumb"><a href="../index.html#tech">← Back to the story</a></p>
+  <p class="kicker">Details · By technology</p>
+  <h1>Is it broken? Technology by technology</h1>
+  <p class="lede">HTTPS, VPNs, SSH, email, messengers, Bitcoin, Ethereum, payments, passkeys, software updates, passports and stored data: what each one uses, what the December 2026 news means for it, and what to do.</p>
+</div></header>
+<main class="doc"><div class="wrap">
+
+<div class="tldr"><h2>Summary</h2>
+<p><strong>None of these technologies is publicly broken.</strong> The December news changes priorities, not the verdict. The suspected weak spot is elliptic curves, and they sit in two places. In <strong>key exchange</strong>, a break would let someone read recorded traffic later. In <strong>signatures</strong>, it would let someone impersonate a server, person or publisher, but only live, from the day the attack works.</p>
+<p>Where a hybrid post-quantum key exchange is already on (most browser traffic, modern SSH, Signal, iMessage), recorded traffic stays safe as long as the new ML-KEM algorithm holds. Germany's BSI (15 Dec): consumers do not need to act for now; companies, vendors and trust service providers should.</p></div>
+<div class="toc"><a href="#https">HTTPS</a><a href="#vpn">VPN</a><a href="#ssh">SSH</a><a href="#email">Email</a><a href="#messaging">Messengers</a><a href="#bitcoin">Bitcoin</a><a href="#ethereum">Ethereum</a><a href="#payments">Payments</a><a href="#passkeys">Passkeys</a><a href="#signing">Software updates</a><a href="#identity">Passports &amp; ID</a><a href="#storage">Stored data</a><a href="#read">How to read this</a></div>
+
+<h2 id="read">How to read this page</h2>
+<div class="tq-key">
+  <div><b>Encryption (key exchange)</b><p>X25519, P-256 ECDH. If broken, traffic recorded today can be decrypted later: “harvest now, decrypt later”. A hybrid that adds ML-KEM stays safe if either part holds.</p></div>
+  <div><b>Signatures (identity)</b><p>ECDSA, Ed25519. If broken, an attacker can impersonate or forge from that day on. Old traffic cannot be forged after the fact. Replacing keys ends the risk.</p></div>
+</div>
+<p class="small muted">Each claim is labelled as on the rest of the tile: <span class="tag confirmed">Primary</span> (document read), <span class="tag reported">Secondary</span> (press or a single source), <span class="tag unknown">Background</span> (established knowledge, not re-checked). Full source list on the <a href="sources.html#tech">sources page</a>. Status 18 December 2026.</p>
+
+<!-- HTTPS -->
+<section class="tq-sec" id="https">
+<h2>Is HTTPS broken?</h2>
+<span class="pill ok">Post-quantum: mostly</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Encryption on most browser traffic is already post-quantum. Certificates are not yet, and browsers will stop trusting certificate authorities with P-256 keys in March 2027 as a precaution.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>Key exchange X25519 or P-256, increasingly the hybrid X25519MLKEM768 (standardised as RFC 10024, August 2026). Certificates ECDSA P-256 or RSA. Data itself AES or ChaCha20.</dd>
+<dt>Post-quantum today</dt><dd>Chrome, Edge, Firefox and Apple's 2025–26 systems use the hybrid by default. 73% of human connections to Cloudflare are post-quantum (3 Dec). About half of the top million sites support it, but only about 22% outside Cloudflare (F5, Sep). Windows has it, switched off by default. No post-quantum certificates exist on the public web; Merkle Tree Certificates are planned for early 2027 (Let's Encrypt aims for February, browsers for Q1). <span class="tag confirmed">Primary</span></dd>
+<dt>December 2026</dt><dd>Chrome (3 Dec), Edge (4 Dec), Firefox (10 Dec) and Apple (10 Dec) stop trusting certificate authorities with P-256 keys on <strong>15 March 2027</strong>. Apple bars them from signing new certificates from 15 January; Windows removes public P-256 root certificates on 23 February (date via Cloudflare and BSI). A site's own P-256 key is not targeted. 27.5% of certificates issued in November came from P-256 authorities, most from Google Trust Services. The UK NCSC still recommends P-256 in its TLS guidance and will review it in February. <span class="tag confirmed">Primary</span></dd>
+<dt>Exposure</dt><dd>Recorded traffic only on connections without the hybrid: TLS 1.2, older servers, much API and server-to-server traffic. Certificates: live impersonation only.</dd>
+<dt>What to do</dt><dd>Turn on TLS 1.3 with X25519MLKEM768 on servers, load balancers and APIs. Check certificate chains for P-256 authorities before February 2027. Use P-384 or RSA-3072 for new keys, as Let's Encrypt advises.</dd>
+</dl>
+</section>
+
+<!-- VPN -->
+<section class="tq-sec" id="vpn">
+<h2>Are VPNs broken?</h2>
+<span class="pill warn">Post-quantum: optional</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>But most tunnels are still classical. Post-quantum options ship in the big firewalls and routers, switched off by default.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>IPsec/IKEv2: key exchange over elliptic curves (P-256, Curve25519) or classic Diffie-Hellman, authentication by certificate or shared key. WireGuard: X25519 for everything. SSL VPNs: whatever their TLS library does. <span class="tag unknown">Background</span></dd>
+<dt>Post-quantum today</dt><dd>ML-KEM for IPsec in Palo Alto PAN-OS 11.2/12.1, Cisco IOS XE 26.1, FortiOS 7.6 and strongSwan 6.0, opt-in everywhere; the IKEv2 standard is approved and awaiting its RFC number. WireGuard itself has no post-quantum mode; Tailscale 1.106 (2 Dec) adds ML-KEM-768 to its handshakes, Mullvad and NordVPN add their own layer. SSL VPNs only with TLS 1.3 and a recent library such as OpenSSL 3.5. <span class="tag confirmed">Primary</span></dd>
+<dt>December 2026</dt><dd>WireGuard's author Jason Donenfeld (2 Dec) recommends the optional pre-shared key as a stop-gap and is investigating a WireGuard v2; he does not say Curve25519 is broken. The UK NCSC will publish post-quantum IPsec settings in February. <span class="tag confirmed">Primary</span></dd>
+<dt>Exposure</dt><dd>Recorded traffic of tunnels that are not migrated, highest for plain WireGuard.</dd>
+<dt>What to do</dt><dd>Switch on ML-KEM where the firewall supports it. Set a WireGuard pre-shared key. Replace SSL VPN appliances stuck on TLS 1.2.</dd>
+</dl>
+</section>
+
+<!-- SSH -->
+<section class="tq-sec" id="ssh">
+<h2>Is SSH broken?</h2>
+<span class="pill ok">Post-quantum: by default</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Modern OpenSSH has used post-quantum key exchange by default since 2022. Login and host keys still need to move.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>Key exchange mlkem768x25519 (OpenSSH default since 10.0, April 2025; an earlier hybrid since 9.0, 2022). Host and user keys mostly Ed25519, some ECDSA and RSA.</dd>
+<dt>Post-quantum today</dt><dd>Sessions between current OpenSSH versions are hybrid by default. Hybrid ML-DSA-44 + Ed25519 keys work since 10.5 (August 2026); the latest release is 10.6p2 (5 Nov). PuTTY and GitHub support hybrid key exchange. <span class="tag confirmed">Primary</span></dd>
+<dt>December 2026</dt><dd>OpenSSH's development tree (3–10 Dec, not yet released) makes ECDSA P-384 the default for new keys instead of Ed25519, prefers the ML-DSA hybrids and adds ML-DSA-87 + P-384. <span class="tag confirmed">Primary</span></dd>
+<dt>Exposure</dt><dd>Recorded sessions only with old servers, network gear and embedded devices. Keys: live impersonation only.</dd>
+<dt>What to do</dt><dd>Update to OpenSSH 10.x. Rotate keys to ssh-mldsa44-ed25519 (or P-384). Find network devices with old SSH stacks.</dd>
+</dl>
+</section>
+
+<!-- EMAIL -->
+<section class="tq-sec" id="email">
+<h2>Is encrypted email broken?</h2>
+<span class="pill bad">Post-quantum: hardly</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>But it is barely post-quantum, and encrypted mail is stored for years: the clearest “harvest now, decrypt later” risk on this page.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>TLS between mail servers, mostly classical. S/MIME: RSA or elliptic-curve certificates. OpenPGP: today mostly Curve25519 keys, the family the NSA wants inventoried first. <span class="tag unknown">Background</span></dd>
+<dt>Post-quantum today</dt><dd>Hybrid TLS between mail servers grew fivefold in 2026 but covers only about 9% of TLS 1.3 mail servers, mostly Google's (study, 7 Dec). Post-quantum S/MIME is standardised (RFC 9881, 9882, 9936), yet no mainstream mail client decrypts it. Post-quantum OpenPGP is RFC 9980 (June 2026): opt-in at Proton since May, encryption only in GnuPG 2.5, not yet in Thunderbird. <span class="tag confirmed">Primary</span></dd>
+<dt>December 2026</dt><dd>Apple's root policy (10 Dec) also blocks S/MIME certificate authorities with P-256 keys from 15 March 2027. No mail-specific guidance found.</dd>
+<dt>Exposure</dt><dd>High for stored encrypted mail. Post-quantum keys only protect new messages.</dd>
+<dt>What to do</dt><dd>Treat encrypted archives as long-term exposure. For very sensitive exchanges use post-quantum keys where available, or another channel. Plan the S/MIME move with your certificate provider.</dd>
+</dl>
+</section>
+
+<!-- MESSAGING -->
+<section class="tq-sec" id="messaging">
+<h2>Are Signal, iMessage and WhatsApp broken?</h2>
+<span class="pill warn">Post-quantum: 2 of 3</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Signal and iMessage messages are already protected by post-quantum hybrids. WhatsApp is still purely elliptic-curve.</strong></p>
+<dl class="tq-dl">
+<dt>Signal</dt><dd>Hybrid key exchange since 2023 and an ML-KEM ratchet (SPQR) since October 2025: an attacker must break both parts to read messages. Identity keys and signatures are still Curve25519, which the spec calls “not quantum-secure”: a risk of live impersonation, which safety-number checks detect, not of reading old chats. No Signal statement on the December news. <span class="tag confirmed">Primary</span></dd>
+<dt>iMessage</dt><dd>PQ3 (2024) combines P-256 with Kyber for content, so messages stay unreadable even if P-256 falls. Sender signatures are still ECDSA P-256: a forgery risk. Apple's systems also use hybrid TLS by default since 2025. <span class="tag confirmed">Primary</span></dd>
+<dt>WhatsApp</dt><dd>Curve25519 for key exchange and identity. The EFF (3 Dec) says it “hasn't yet upgraded”; Meta told the EFF it is rolling out post-quantum protection, and an unreleased indicator sits in Android beta code (9 Dec). No date. <span class="tag reported">Secondary · single source</span></dd>
+<dt>Teams</dt><dd>As safe as TLS and Microsoft's servers. Microsoft aims to move its products to post-quantum by 2029. <span class="tag confirmed">Primary</span></dd>
+<dt>What to do</dt><dd>Keep apps and phones updated; the protection only works between current versions. For highly sensitive conversations, prefer Signal for now.</dd>
+</dl>
+</section>
+
+<!-- BITCOIN -->
+<section class="tq-sec" id="bitcoin">
+<h2>Is Bitcoin broken?</h2>
+<span class="pill bad">Post-quantum: not yet</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>No public attack works on Bitcoin's curve (secp256k1) or on SHA-256. But Bitcoin has no post-quantum option yet, and its developers now treat an unpublished classical attack as the urgent case.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>ECDSA and Schnorr signatures on secp256k1 to spend coins; SHA-256 for mining and addresses. No encryption, so there is nothing to harvest now and decrypt later: the risk is theft by forged signatures.</dd>
+<dt>Post-quantum today</dt><dd>None activated. On 3 December nine developers, including Pieter Wuille, Tim Ruffing and Jonas Nick, committed to “draft a set of proposals by the end of January 2027”; they know of no concrete attack. On 17 December Wuille posted “Waystone”: a new “bc1z” address type with P-521 Schnorr, the hash-based SHRINCS (BIP-363), or both combined, and no plain secp256k1 option. On 19 December James O'Beirne posted “Hashstone”, which also adds P-521 but keeps plain secp256k1 keys allowed in the new output type. Both are forum designs; BIP-360 is still a draft. No activation date. <span class="tag confirmed">Primary</span> <span class="tag reported">Hashstone: secondary</span></dd>
+<dt>December 2026</dt><dd>Ruffing (12 Dec) argues the unknown attack may be a one-time cost after which every key is cheap, so “it costs millions per address” is no comfort. Matt Corallo says he will sell coins held since 2011 if March passes without real migration. Binance moved about 340,000 BTC to fresh addresses on 6 December. The Bitcoin Security Consortium (4 Dec) says no public result breaks secp256k1. <span class="tag reported">Secondary · mixed</span></dd>
+<dt>Exposure</dt><dd>Coins whose public key is already visible on-chain go first: about 6 million BTC by Glassnode's count (May), up to 7 million by later trackers, roughly a third of supply. Hiding the key behind a hash “offers little protection” (Ruffing): keys are reused, shared with wallet services, and revealed while a payment waits to be mined.</dd>
+<dt>What to do</dt><dd>Don't reuse addresses; move coins from old or reused addresses to fresh ones. Custodians: plan a migration to the new address type as soon as one is activated. Don't act on unverified “Bitcoin is broken” claims.</dd>
+</dl>
+</section>
+
+<!-- ETHEREUM -->
+<section class="tq-sec" id="ethereum">
+<h2>Is Ethereum broken?</h2>
+<span class="pill warn">Post-quantum: planned 2027</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>The base layer is not broken. One curve used by some apps, BN254, should be treated as insecure, and the Foundation warns of an unpublished, stronger attack on elliptic curves.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>secp256k1 signatures for accounts (as Bitcoin), BLS12-381 signatures for validators, and BN254 in some zero-knowledge apps such as Tornado Cash.</dd>
+<dt>Post-quantum today</dt><dd>None live. The Foundation favours shipping the Hegotá upgrade in Q1 2027 with post-quantum security for user transactions (8 Dec, “war mode”). Its scope (EIP-8081, 11 Dec) includes frame transactions and post-quantum key registration for validators. Replacing BLS with hash-based XMSS for validators is a separate draft. No dates set, and the timing is slipping: on 28 December the developers put the fork with post-quantum transactions at “end of Q1, early Q2” 2027 and proposed giving validator key registration a fork of its own. <span class="tag confirmed">Primary</span></dd>
+<dt>December 2026</dt><dd>6 Dec: the Foundation says BN254 should be treated as insecure “including against classical, non-quantum attackers” and that “Ethereum L1 is not at risk”; Buterin calls BLS12-381 “no longer comfortably safe”. 14 Dec: Buterin proposes 160-bit security. 16 Dec: Justin Drake says seven experts found an unpublished classical attack “much more devastating” than the week's public preprint, with no curve or cost named, and advises institutions with over about $1 billion behind exposed keys to move funds. 22 Dec: the developers confirm a pause of attester slashing from 7 January 2027 until validators stop using BLS (EIP-8560): whoever recovers one aggregate BLS key could otherwise slash up to 131,072 validators at once. 28 Dec: Buterin says his team has not yet built a feasible attack on Ethereum's curves, but expects elliptic curves to be weakened significantly, pairing-friendly ones most. <span class="tag confirmed">BN254, slashing pause, 28 Dec: primary</span> <span class="tag reported">Drake's attack: reported</span></dd>
+<dt>Exposure</dt><dd>Any account that has ever sent a transaction has revealed its key: about 42 million ETH, over half the supply (arXiv study, 19 Nov). Tornado Cash funds: most are still in the pools. <span class="tag reported">Secondary</span></dd>
+<dt>What to do</dt><dd>Withdraw from BN254-based apps such as Tornado Cash. Validators: update the consensus client before 7 January (slashing pause). Large holders: follow the Foundation's advice and plan to move funds to new accounts when Hegotá ships. Small holders: no panic, no action yet.</dd>
+</dl>
+</section>
+
+<!-- PAYMENTS -->
+<section class="tq-sec" id="payments">
+<h2>Are card payments and online banking broken?</h2>
+<span class="pill ok">Mostly symmetric</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Card authorisation runs on symmetric keys, which neither quantum computers nor the elliptic-curve news threaten. The near-term bank task is operational: certificates.</strong></p>
+<dl class="tq-dl">
+<dt>Cards</dt><dd>Online authorisation (the cryptogram) is symmetric (AES or 3DES). Offline card authentication uses mostly RSA, newer contactless kernels elliptic curves; there is no post-quantum standard for it yet. EMVCo sees no practical quantum threat before 2040, a view that predates the classical-attack news. <span class="tag confirmed">Primary</span></dd>
+<dt>Industry</dt><dd>Visa (4 Dec): asymmetric crypto is “largely eliminated” from online processing. PCI SSC (8 Dec): acceptable minimums unchanged, urgency raised; inventory passkeys and firmware signatures too. <span class="tag confirmed">Primary</span> Swift plans a post-quantum-capable SwiftNet 8.0 for July 2027; the ECB is preparing a letter to the largest eurozone banks on quantum readiness. <span class="tag reported">Secondary</span></dd>
+<dt>Online banking</dt><dd>Runs on HTTPS (see above). Banks with certificate chains under P-256 authorities must replace them before February and March 2027.</dd>
+<dt>What to do</dt><dd>Banks: inventory card products with elliptic-curve offline authentication and all certificate chains. Customers: nothing; ignore “re-secure your account” phishing.</dd>
+</dl>
+</section>
+
+<!-- PASSKEYS -->
+<section class="tq-sec" id="passkeys">
+<h2>Are passkeys and logins broken?</h2>
+<span class="pill warn">Post-quantum: starting</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Keep using them: they are still far safer than passwords. They are the login technology most tied to P-256, and the move to post-quantum has just started.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>Signatures only, almost always ECDSA P-256 (ES256). Nothing is encrypted, so there is no “harvest now” risk.</dd>
+<dt>December 2026</dt><dd>FIDO Alliance (14 Dec): “no evidence of an immediate break of P-256” and no compromise of passkey deployments; it is speeding up algorithm agility with the W3C. <span class="tag confirmed">Primary</span></dd>
+<dt>Post-quantum today</dt><dd>ML-DSA for passkeys is standardised (RFC 9964, May 2026). <span class="tag confirmed">Primary</span> Some password managers create ML-DSA passkeys; none yet at Apple or Microsoft, and no certified hardware key. <span class="tag reported">Secondary · single source</span></dd>
+<dt>Exposure</dt><dd>Account takeover by forged logins, but only with the passkey's public key, which sits in the site's database. A database leak would become more serious. Hardware keys with fixed firmware would need replacing. Company badges and smart cards on P-256 are in the same position.</dd>
+<dt>What to do</dt><dd>Keep passkeys. Protect public-key databases. Prefer authenticators with updatable firmware.</dd>
+</dl>
+</section>
+
+<!-- SIGNING -->
+<section class="tq-sec" id="signing">
+<h2>Can software updates be faked?</h2>
+<span class="pill warn">Post-quantum: starting</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Most platform signing still uses RSA, which the elliptic-curve news does not target. Android has started dual signing.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>Mostly RSA: Windows code signing, Secure Boot, Android app signing by default. Some P-256 or Ed25519, for example Sigstore and some Linux repositories. <span class="tag unknown">Background</span></dd>
+<dt>Post-quantum today</dt><dd>Android 17 adds ML-DSA to Verified Boot, hardware-backed keys and hybrid Play app signing; Google cites “recent advances in cryptanalysis” (10 Dec) and targets 2029. <span class="tag confirmed">Primary</span> Linux 7.0 signs kernel modules with ML-DSA. <span class="tag reported">Secondary</span> Windows and Apple offer ML-DSA to developers; Microsoft's target is 2029.</dd>
+<dt>Exposure</dt><dd>The highest-impact signature risk: malware signed as a real vendor. Signing keys live long and sit in devices, so migration is slow.</dd>
+<dt>What to do</dt><dd>Inventory signing keys and HSMs, plan hybrid signing, check timestamping authorities (Apple's policy covers those too).</dd>
+</dl>
+</section>
+
+<!-- IDENTITY -->
+<section class="tq-sec" id="identity">
+<h2>Are passports and the EU digital wallet at risk?</h2>
+<span class="pill bad">Post-quantum: not yet</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Not broken, but the slowest to fix: passports are valid for ten years and cannot be updated, and the EU wallet starts on P-256.</strong></p>
+<dl class="tq-dl">
+<dt>Passports</dt><dd>Data signatures RSA or ECDSA (often Brainpool curves), chip protocols elliptic curves. ICAO is still writing its post-quantum standard (May 2026) and rates the data signature as the most vulnerable part. <span class="tag confirmed">Primary</span></dd>
+<dt>EU wallet</dt><dd>The implementing regulation lists ECDSA P-256; the EU's crypto rulebook (3 Dec) keeps P-256 admissible to 2033; wallet secure elements support P-256 only. Estonia asks the Commission whether the plans “remain appropriate”. <span class="tag reported">Secondary</span></dd>
+<dt>Exposure</dt><dd>Forged credentials, cloned chips, disputed signatures. Qualified signatures need archive timestamps on unaffected algorithms to stay provable.</dd>
+<dt>What to do</dt><dd>Issuers and wallet builders: plan hybrid PKIs and algorithm agility now; hardware decided today is in use for a decade.</dd>
+</dl>
+</section>
+
+<!-- STORAGE -->
+<section class="tq-sec" id="storage">
+<h2>Is my encrypted data at rest broken?</h2>
+<span class="pill ok">AES: safe</span>
+<p class="tq-verdict"><span class="tq-no">No.</span> <strong>Disks and cloud storage use AES. Only the key-wrapping and sync parts use elliptic curves.</strong></p>
+<dl class="tq-dl">
+<dt>Uses</dt><dd>AES, usually AES-256, for BitLocker, FileVault, LUKS, phones and cloud storage. Asymmetric only for importing keys, recovery escrow and device sync. <span class="tag unknown">Background</span></dd>
+<dt>Post-quantum today</dt><dd>Google Cloud KMS offers ML-DSA, SLH-DSA and ML-KEM (since July 2026), AWS KMS ML-DSA (since 2025). <span class="tag confirmed">Primary</span></dd>
+<dt>What to do</dt><dd>Use AES-256; check key import and backup-sync paths.</dd>
+</dl>
+</section>
+
+<div class="callout"><strong>Also on 2 December:</strong> Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle signed a joint statement backing the US guidance and urging migration “as soon as possible”, without product dates. The UK NCSC (16 Dec) calls the findings “not a widespread or immediate threat” and lists “no regret” steps for early 2027.</div>
+
+</div></main>
+<footer><div class="wrap"><p><a href="../index.html">← Back to the story</a> · Status as of 13 December 2026, updated 29 December 2026 · <a href="sources.html">Sources &amp; method</a></p></div></footer>
+</body>
+</html>
